@@ -1,0 +1,31 @@
+items:
+  - id: aws-saa
+    title: AWS Certified Solutions Architect – Associate
+    issuer: Amazon Web Services
+    year: "2025"
+    verify_url: https://cp.certmetrics.com/amazon/en/public/verify/credential/fd849da93ab740b7bcaafc5e7f1de1ec
+  - id: aws-ml
+    title: AWS Machine Learning Foundation
+    issuer: Amazon Web Services
+    year: "2025"
+    verify_url: https://www.credly.com/badges/429698b2-77ed-4519-80ca-e18058927624/public_url
+  - id: aws-academy
+    title: AWS Academy Cloud Architecting
+    issuer: Amazon Web Services
+    year: "2025"
+    verify_url: https://www.credly.com/badges/6a70ef90-f535-4f09-bf5d-b48cc1ee9786/linked_in_profile
+  - id: genai-aws
+    title: GenAI with AWS
+    issuer: Udacity
+    year: "2025"
+    verify_url: https://www.linkedin.com/posts/jessica-tiwari_generativeai-aws-udacity-activity-7348958905416216577-mVRo
+  - id: sql
+    title: Intermediate SQL
+    issuer: DataCamp
+    year: "2025"
+    verify_url: https://www.datacamp.com/completed/statement-of-accomplishment/course/f429f96c3e02b72fd9829913b2167846dd958fe8?share=true
+  - id: aws-essentials
+    title: AWS Technical Essentials
+    issuer: Amazon Web Services
+    year: "2025"
+    verify_url: https://www.linkedin.com/posts/jessica-tiwari_aws-cloudcomputing-certification-activity-7305557179095261184-1RJQ

@@ -1,0 +1,49 @@
+---
+import { certifications, site } from '../lib/content';
+---
+
+<section id="certifications" class="scroll-mt-20 border-t border-line py-20 sm:py-28">
+  <div class="wrap">
+    <h2 class="section-title">{site.certs_title}</h2>
+    {site.certs_intro && <p class="mt-4 max-w-2xl text-muted">{site.certs_intro}</p>}
+    <ul class="mt-10 divide-y divide-line border-y border-line">
+      {
+        certifications.map((cert) => (
+          <li class="flex flex-col gap-3 py-5 sm:flex-row sm:items-center sm:justify-between">
+            <div class="flex items-start gap-4">
+              {cert.badge && (
+                <img
+                  src={cert.badge}
+                  alt=""
+                  width="40"
+                  height="40"
+                  class="mt-0.5 h-10 w-10 object-contain"
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
+              <div>
+                <h3 class="text-lg font-semibold tracking-tight">{cert.title}</h3>
+                <p class="text-sm text-muted">
+                  {cert.issuer}
+                  {cert.year ? ` · ${cert.year}` : ''}
+                </p>
+              </div>
+            </div>
+            {cert.verify_url && (
+              <a
+                class="inline-flex min-h-11 items-center text-sm font-semibold underline decoration-line underline-offset-4"
+                href={cert.verify_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Verify ${cert.title}`}
+              >
+                Verify
+              </a>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

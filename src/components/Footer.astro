@@ -1,0 +1,60 @@
+---
+import { mailto, site } from '../lib/content';
+
+const links = [
+  { href: '/#about', label: 'About' },
+  { href: '/#work', label: 'Work' },
+  { href: '/#projects', label: 'Projects' },
+  { href: '/#experience', label: 'Experience' },
+  { href: '/#certifications', label: 'Certifications' },
+  { href: '/#contact', label: 'Contact' },
+];
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line">
+  <div class="wrap grid gap-10 py-14 sm:grid-cols-3">
+    <div>
+      <p class="wordmark">{site.wordmark}</p>
+      {site.location_short && <p class="mt-3 text-sm text-muted">{site.location_short}</p>}
+      {site.footer_blurb && <p class="mt-2 max-w-xs text-sm text-muted">{site.footer_blurb}</p>}
+    </div>
+    <nav aria-label="Footer">
+      <ul class="grid gap-2">
+        {
+          links.map((link) => (
+            <li>
+              <a class="text-sm text-muted hover:text-ink" href={link.href}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div>
+      <a class="text-sm font-medium text-ink underline decoration-line underline-offset-4" href={mailto()}>
+        {site.email}
+      </a>
+      <ul class="mt-4 flex flex-wrap gap-x-4 gap-y-2">
+        {
+          site.socials.map((item) => (
+            <li>
+              <a class="text-sm text-muted hover:text-ink" href={item.url} target="_blank" rel="noopener noreferrer">
+                {item.label}
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-line">
+    <div class="wrap flex flex-wrap items-center justify-between gap-3 py-5 text-sm text-faint">
+      <p>© {year} {site.name}</p>
+      <a href="/admin/">Editor</a>
+    </div>
+  </div>
+</footer>

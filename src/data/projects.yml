@@ -1,0 +1,44 @@
+items:
+  - id: cryptoflow
+    title: Cryptoflow
+    summary: Live crypto market data on a 10-minute schedule. Layered ETL with Apache Airflow, then dbt models and Great Expectations checks in Postgres.
+    note: ""
+    stack:
+      - Python
+      - SQL
+      - Postgres
+      - dbt
+      - Great Expectations
+      - Airflow
+    code_url: https://github.com/jesca20/cryptoflow
+    live_url: ""
+  - id: voice-assistant
+    title: Voice Assistant
+    summary: A Python voice assistant for search, web tasks, email commands and reminders, using speech recognition and text to speech.
+    note: ""
+    stack:
+      - Python
+      - Speech recognition
+      - Text to speech
+    code_url: https://github.com/jesca20/voice-assistant-using-python
+    live_url: ""
+  - id: job-recommendation
+    title: Job Recommendation Platform
+    summary: Reads a résumé, matches skills to job listings, and tracks applications. The hosted demo is offline, so the repository is the thing to open.
+    note: Hosted demo is offline.
+    stack:
+      - Python
+      - PDF parsing
+      - Matching
+    code_url: https://github.com/jesca20/Job-Recommendation-Platform
+    live_url: ""
+  - id: ez-grades
+    title: EZ Grades
+    summary: A grade tracker for students, with a study space for practice questions and flashcards.
+    note: ""
+    stack:
+      - React
+      - TypeScript
+      - AI
+    code_url: ""
+    live_url: https://ez-grades.github.io/easy-grades/

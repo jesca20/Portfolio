@@ -1,0 +1,40 @@
+---
+import { mailto, site } from '../lib/content';
+import { renderInline } from '../lib/markdown';
+
+const intro = renderInline(site.intro);
+---
+
+<section class="relative overflow-hidden">
+  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+  </div>
+  <div class="wrap relative flex min-h-[calc(100svh-4rem)] items-center py-16 sm:py-20">
+    <div class="max-w-4xl">
+      <p class="role-pill">
+        <span aria-hidden="true">&gt;_</span>
+        <span>{site.role}</span>
+      </p>
+      <h1 class="display mt-6 text-ink">
+        <span class="block">{site.headline_line1}</span>
+        <span class="mt-1 block text-[var(--display)]">{site.headline_line2}</span>
+      </h1>
+      {intro && <p class="mt-7 max-w-xl text-base text-muted sm:text-lg" set:html={intro} />}
+      {
+        site.availability && (
+          <p class="mt-4 max-w-xl text-sm font-medium text-ink sm:text-base">{site.availability}</p>
+        )
+      }
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <a class="btn btn-primary" href="#work">
+          {site.primary_cta}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+        <a class="btn btn-secondary" href={mailto()}>{site.secondary_cta}</a>
+      </div>
+    </div>
+  </div>
+</section>

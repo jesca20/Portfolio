@@ -1,0 +1,58 @@
+items:
+  - id: ai
+    title: AI-assisted engineering and agents
+    summary: Repo-wide review, patches and schema audits, with a person still making the call.
+    items:
+      - OpenClaw
+      - Codex
+      - OpenAI
+      - Claude
+      - Slack agents
+  - id: backend
+    title: Backend and databases
+    summary: Multi-tenant data, access rules, and the APIs around them.
+    items:
+      - Supabase
+      - Postgres
+      - RLS
+      - SQL
+      - APIs
+      - Webhooks
+      - Stripe
+  - id: cloud
+    title: Cloud and AWS
+    summary: Certified solutions architecture, plus the services used in production.
+    items:
+      - Solutions architecture
+      - Lambda
+      - API Gateway
+      - RDS
+      - CloudFormation
+      - IAM
+      - S3
+  - id: architecture
+    title: Architecture
+    summary: From an unclear requirement to a system a team can operate.
+    items:
+      - Multi-tenant systems
+      - Schema design
+      - Integrations
+      - SDLC
+  - id: security
+    title: Security and DevOps
+    summary: Tests, gates and access control so a release can be boring.
+    items:
+      - GitHub Actions
+      - Vercel
+      - Testing
+      - Access control
+      - Pre-deploy gates
+  - id: data
+    title: Data engineering
+    summary: Pipelines that ingest, model and check themselves.
+    items:
+      - Airflow
+      - dbt
+      - Python
+      - Great Expectations
+      - Postgres

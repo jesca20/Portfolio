@@ -1,0 +1,191 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CrmIllustration from '../../components/CrmIllustration.astro';
+import { site } from '../../lib/content';
+import { renderMarkdown } from '../../lib/markdown';
+
+export async function getStaticPaths() {
+  const studies = await getCollection('work');
+  return studies
+    .filter((entry) => entry.data.published && entry.data.title)
+    .map((entry) => ({
+      params: { slug: entry.id },
+      props: { entry },
+    }));
+}
+
+const { entry } = Astro.props;
+const studies = (await getCollection('work'))
+  .filter((item) => item.data.published && item.data.title)
+  .sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title));
+const index = studies.findIndex((item) => item.id === entry.id);
+const next = studies[(index + 1) % studies.length];
+const data = entry.data;
+const description = data.summary || data.headline || data.title;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: data.title,
+  headline: data.headline,
+  description,
+  url: new URL(`/work/${entry.id}/`, Astro.site).href,
+  author: {
+    '@type': 'Person',
+    name: site.name,
+    url: Astro.site?.href,
+  },
+};
+---
+
+<Base title={`${data.title} · ${site.name}`} description={description} jsonLd={jsonLd}>
+  <article class="py-14 sm:py-20">
+    <div class="wrap">
+      <a class="text-sm font-medium text-muted hover:text-ink" href="/#work">← All work</a>
+      <header class="mt-8 max-w-3xl">
+        <p class="font-mono text-xs uppercase tracking-[0.14em] text-faint">
+          {data.context || 'Selected work'}
+        </p>
+        <h1 class="mt-4 text-[clamp(2.4rem,6vw,4.6rem)] font-extrabold leading-[0.98] tracking-[-0.045em]">
+          {data.headline || data.title}
+        </h1>
+        {data.lede && <div class="rich mt-6 max-w-3xl text-lg text-muted" set:html={renderMarkdown(data.lede)} />}
+        <dl class="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-sm">
+          {data.role && (
+            <div>
+              <dt class="font-mono text-[11px] uppercase tracking-[0.12em] text-faint">Role</dt>
+              <dd class="mt-1">{data.role}</dd>
+            </div>
+          )}
+          {data.title && (
+            <div>
+              <dt class="font-mono text-[11px] uppercase tracking-[0.12em] text-faint">Platform</dt>
+              <dd class="mt-1">{data.title}</dd>
+            </div>
+          )}
+        </dl>
+        {data.stack.length > 0 && (
+          <ul class="mt-6 flex flex-wrap gap-2">
+            {data.stack.map((item) => (
+              <li class="tag">{item}</li>
+            ))}
+          </ul>
+        )}
+      </header>
+
+      {(data.problem || data.approach) && (
+        <div class="mt-14 grid gap-10 border-t border-line pt-10 lg:grid-cols-2">
+          {data.problem && (
+            <section>
+              <h2 class="text-sm font-mono uppercase tracking-[0.14em] text-faint">The problem</h2>
+              <div class="rich mt-4 text-muted" set:html={renderMarkdown(data.problem)} />
+            </section>
+          )}
+          {data.approach && (
+            <section>
+              <h2 class="text-sm font-mono uppercase tracking-[0.14em] text-faint">The approach</h2>
+              <div class="rich mt-4 text-muted" set:html={renderMarkdown(data.approach)} />
+            </section>
+          )}
+        </div>
+      )}
+
+      {(data.architecture_image || data.architecture_body) && (
+        <section class="mt-14">
+          <h2 class="text-sm font-mono uppercase tracking-[0.14em] text-faint">Architecture</h2>
+          {data.architecture_body && (
+            <div class="rich mt-4 max-w-3xl text-muted" set:html={renderMarkdown(data.architecture_body)} />
+          )}
+          {data.architecture_image && (
+            <figure class="mt-6">
+              <img
+                src={data.architecture_image}
+                alt={data.architecture_alt || ''}
+                width={data.architecture_width || 1104}
+                height={data.architecture_height || 1080}
+                class="h-auto w-full rounded-2xl border border-line bg-black"
+                decoding="async"
+              />
+              {data.architecture_caption && (
+                <figcaption class="mt-3 text-sm text-faint">{data.architecture_caption}</figcaption>
+              )}
+            </figure>
+          )}
+        </section>
+      )}
+
+      {data.modules.some((item) => item.title) && (
+        <section class="mt-14">
+          <h2 class="text-sm font-mono uppercase tracking-[0.14em] text-faint">Modules</h2>
+          <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {data.modules.filter((item) => item.title).map((item) => (
+              <li class="card p-5">
+                <h3 class="font-semibold tracking-tight">{item.title}</h3>
+                {item.body && <p class="mt-2 text-sm text-muted">{item.body}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {data.illustration === 'crm' && (
+        <section class="mt-14">
+          <h2 class="text-sm font-mono uppercase tracking-[0.14em] text-faint">What it looks like</h2>
+          <div class="mt-6">
+            <CrmIllustration />
+          </div>
+        </section>
+      )}
+
+      {data.gallery.length > 0 && (
+        <section class="mt-14">
+          <h2 class="text-sm font-mono uppercase tracking-[0.14em] text-faint">Gallery</h2>
+          <div class="mt-6 grid gap-5">
+            {data.gallery.map((item) => (
+              <figure>
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  class="h-auto w-full rounded-2xl border border-line"
+                  loading="lazy"
+                  decoding="async"
+                />
+                {item.caption && <figcaption class="mt-3 text-sm text-faint">{item.caption}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {data.ai_engineering && (
+        <section class="mt-14 max-w-3xl border-t border-line pt-10">
+          <h2 class="text-sm font-mono uppercase tracking-[0.14em] text-faint">Human-led, AI-assisted</h2>
+          <div class="rich mt-4 text-muted" set:html={renderMarkdown(data.ai_engineering)} />
+        </section>
+      )}
+
+      {(data.outcome_line || data.outcome) && (
+        <section class="mt-14 max-w-3xl border-t border-line pt-10">
+          <h2 class="text-sm font-mono uppercase tracking-[0.14em] text-faint">Outcome</h2>
+          {data.outcome_line && (
+            <p class="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">{data.outcome_line}</p>
+          )}
+          {data.outcome && <div class="rich mt-4 text-muted" set:html={renderMarkdown(data.outcome)} />}
+        </section>
+      )}
+
+      {data.confidentiality && (
+        <p class="mt-12 max-w-3xl border-t border-line pt-6 text-sm text-faint">{data.confidentiality}</p>
+      )}
+
+      {next && next.id !== entry.id && (
+        <p class="mt-10">
+          <a class="text-sm font-semibold" href={`/work/${next.id}/`}>
+            Next: {next.data.title} →
+          </a>
+        </p>
+      )}
+    </div>
+  </article>
+</Base>
