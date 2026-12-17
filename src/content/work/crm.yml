@@ -17,13 +17,10 @@ approach: |-
   I didn't want the CRM to become another system where people manually update records, remember follow-ups, and move between tools to understand what's happening. The idea was to make the different parts of the platform work together.
 
   The shape came from using established CRMs, including HubSpot and Salesforce, and then cutting. Pipelines, lifecycle stages, roles, activity and a small report stayed. Everything that did not serve this operation was left out.
-architecture_image: /images/work/crm-architecture.png
-architecture_alt: |-
-  An action taken by a user should be able to update the relevant records, notify the right people, influence performance tracking, and trigger the next operational step without requiring someone to manually repeat the same information across the system.This is where the automation layer becomes important.
-
-  Rather than treating leads, activities, tasks, reporting, and communication as separate features, the platform connects them through a series of automated workflows. Some run immediately when a record changes. Others run on scheduled intervals. External services handle communication, while AI can assist with processing call transcripts.
-architecture_caption: One application, a separate path for identity, and Postgres as the record.
-architecture_body: '![](/uploads/mermaid-diagram.png)'
+architecture_image: ''
+architecture_alt: ''
+architecture_caption: ''
+architecture_body: ''
 architecture_width: 1104
 architecture_height: 1083
 modules:
