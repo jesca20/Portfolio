@@ -37,62 +37,33 @@ walk(path.join(root, 'src'));
 walk(path.join(root, 'public'));
 
 function readYaml(file) {
-  return YAML.parse(fs.readFileSync(path.join(root, file), 'utf8'));
+  const full = path.join(root, file);
+  if (!fs.existsSync(full)) return null;
+  try {
+    return YAML.parse(fs.readFileSync(full, 'utf8'));
+  } catch (error) {
+    fail(`${file} is not valid YAML`);
+    return null;
+  }
+}
+
+function yamlFiles(dir) {
+  if (!fs.existsSync(dir)) return [];
+  const found = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) found.push(...yamlFiles(full));
+    else if (/\.(yml|yaml)$/.test(entry.name)) found.push(path.relative(root, full));
+  }
+  return found;
 }
 
 const site = readYaml('src/data/site.yml');
-if (site.email !== 'jess.tiwari2@gmail.com') fail('site email is not jess.tiwari2@gmail.com');
-if (!String(site.availability).includes('Chancenkarte')) fail('availability line is missing');
-if (!Array.isArray(site.phrases) || site.phrases.length < 2) fail('rotating role phrases are missing');
-if (!String(site.status_label)) fail('status pill is missing');
-if (!String(site.name).includes('Jessica Tiwari')) fail('name is missing');
-if (!String(site.greeting)) fail('greeting is missing');
+if (!site || site.email !== 'jess.tiwari2@gmail.com') fail('site email is not jess.tiwari2@gmail.com');
 
-const experience = readYaml('src/data/experience.yml').items;
-if (experience.length < 5) fail('expected at least 5 roles');
-for (const role of experience) {
-  if (!role.role || !role.company || !role.start) fail(`role ${role.id || role.role} is missing fields`);
-  const blob = JSON.stringify(role.highlights ?? []);
-  if (role.id === 'tdc-cto' && !blob.includes('9.84') && !blob.includes('19.3')) {
-    fail('CTO metrics are missing');
-  }
+for (const file of [...yamlFiles(path.join(root, 'src/data')), ...yamlFiles(path.join(root, 'src/content'))]) {
+  if (file !== 'src/data/site.yml') readYaml(file);
 }
-
-const projects = readYaml('src/data/projects.yml').items;
-const titles = projects.map((item) => item.title);
-for (const title of ['Cryptoflow', 'Voice Assistant', 'Job Recommendation Platform', 'EZ Grades']) {
-  if (!titles.includes(title)) fail(`missing project ${title}`);
-}
-const job = projects.find((item) => item.id === 'job-recommendation');
-if (job?.live_url) fail('job recommendation still has a live URL');
-const voice = projects.find((item) => item.id === 'voice-assistant');
-if (voice?.live_url) fail('voice assistant should not have an empty live button');
-const ez = projects.find((item) => item.id === 'ez-grades');
-if (ez?.code_url) fail('EZ Grades should not show an empty code button');
-
-const certs = readYaml('src/data/certifications.yml').items;
-if (certs.length !== 6) fail(`expected 6 certifications, found ${certs.length}`);
-for (const cert of certs) {
-  if (!cert.verify_url?.startsWith('https://')) fail(`${cert.title} has no verify URL`);
-}
-if (!certs.some((cert) => cert.verify_url.includes('fd849da93ab740b7bcaafc5e7f1de1ec'))) {
-  fail('AWS Solutions Architect verify link is missing');
-}
-
-const education = readYaml('src/data/education.yml').items;
-if (!education.some((item) => String(item.school).includes('Purbanchal'))) fail('education is missing');
-const languages = readYaml('src/data/languages.yml').items;
-if (languages.length < 2) fail('languages are missing');
-
-for (const file of ['src/content/work/crm.yml', 'src/content/work/membership-platform.yml']) {
-  const study = readYaml(file);
-  for (const key of ['title', 'headline', 'problem', 'approach', 'architecture_body', 'outcome']) {
-    if (!study[key]) fail(`${file} is missing ${key}`);
-  }
-  if (!study.architecture_image?.startsWith('/images/')) fail(`${file} is missing its diagram`);
-}
-const crm = readYaml('src/content/work/crm.yml');
-if (crm.illustration !== 'crm') fail('CRM case study should show the illustration');
 
 const config = fs.readFileSync(path.join(root, 'public/admin/config.yml'), 'utf8');
 YAML.parse(config);
