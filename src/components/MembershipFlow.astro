@@ -1,41 +1,42 @@
 ---
-const lanes = [
-  { portal: 'Admin portal', api: 'Admin API' },
-  { portal: 'Chapter leader portal', api: 'Chapter leader API' },
-  { portal: 'Member portal', api: 'Member API' },
-];
+const membership = ['Public application', 'Member record', 'Invoice paid', 'Stripe', 'Status and counts'];
+const engagement = ['Event', 'Recorded attendance', 'Member history', 'Retention and engagement'];
 ---
 
 <div
   class="crm-flow-scroll"
   role="img"
-  aria-label="Membership platform architecture. Platform users pass through authentication and role access. That opens three experiences: an admin portal, a chapter leader portal, and a member portal. Each portal calls its own API. The three APIs share backend services, and those services share one database."
+  aria-label="Two chains feed the screens. The membership chain runs from a public application to a member record, then the invoice-paid step, then Stripe, then status and counts. The engagement chain runs from an event to recorded attendance, then member history, then retention and engagement. Both chains feed the screens members, leaders, and staff see."
 >
-  <div class="crm-flow member-flow">
-    <div class="crm-flow-head">
-      <p class="crm-node">Platform users</p>
-      <span class="crm-stem" aria-hidden="true"></span>
-      <p class="crm-node">Authentication and role access</p>
-      <span class="crm-stem" aria-hidden="true"></span>
+  <div class="chains">
+    <div class="chain">
+      <p class="chain-kicker">Membership chain</p>
+      <ol class="chain-row">
+        {
+          membership.map((step, index) => (
+            <li>
+              <p class="crm-node">{step}</p>
+              {index < membership.length - 1 && <span class="chain-arrow" aria-hidden="true"></span>}
+            </li>
+          ))
+        }
+      </ol>
     </div>
-    <ol class="crm-lanes member-lanes">
-      {
-        lanes.map((lane) => (
-          <li class="crm-lane">
-            <span class="crm-stem" aria-hidden="true"></span>
-            <p class="crm-node">{lane.portal}</p>
-            <span class="crm-stem" aria-hidden="true"></span>
-            <p class="crm-node">{lane.api}</p>
-            <span class="crm-stem crm-stem-plain" aria-hidden="true"></span>
-          </li>
-        ))
-      }
-    </ol>
-    <div class="crm-flow-foot">
-      <span class="crm-stem" aria-hidden="true"></span>
-      <p class="crm-node">Shared backend services</p>
-      <span class="crm-stem" aria-hidden="true"></span>
-      <p class="crm-node">Shared database</p>
+    <span class="crm-stem" aria-hidden="true"></span>
+    <p class="crm-node chain-screens">Screens for members, leaders, and staff</p>
+    <span class="crm-stem chain-stem-up" aria-hidden="true"></span>
+    <div class="chain">
+      <ol class="chain-row">
+        {
+          engagement.map((step, index) => (
+            <li>
+              <p class="crm-node">{step}</p>
+              {index < engagement.length - 1 && <span class="chain-arrow" aria-hidden="true"></span>}
+            </li>
+          ))
+        }
+      </ol>
+      <p class="chain-kicker">Engagement chain</p>
     </div>
   </div>
 </div>

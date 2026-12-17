@@ -895,6 +895,90 @@ html.dark .crm-flow { --crm-wire: #9aa3b2; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+.chains {
+  --crm-wire: #6b7280;
+  display: grid;
+  justify-items: center;
+  gap: 0;
+  min-width: 46rem;
+  padding: 0.25rem;
+}
+
+html.dark .chains { --crm-wire: #9aa3b2; }
+
+.chain {
+  width: 100%;
+}
+
+.chain-kicker {
+  margin: 0 0 0.55rem;
+  text-align: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.chain:last-child .chain-kicker {
+  margin: 0.55rem 0 0;
+}
+
+.chain-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chain-row li {
+  display: flex;
+  align-items: center;
+}
+
+.chain-row .crm-node {
+  min-width: 7.5rem;
+}
+
+.chain-arrow {
+  position: relative;
+  display: block;
+  width: 1.35rem;
+  height: 1.5px;
+  margin: 0 0.2rem;
+  background: var(--crm-wire);
+}
+
+.chain-arrow::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  transform: translateY(-50%) rotate(-45deg);
+  border-right: 1.5px solid var(--crm-wire);
+  border-bottom: 1.5px solid var(--crm-wire);
+}
+
+.chain-screens {
+  max-width: 22rem;
+}
+
+.chain-stem-up::after {
+  bottom: auto;
+  top: -1px;
+  transform: translate(-50%, 0) rotate(225deg);
+}
+
+@media (min-width: 900px) {
+  .chains { min-width: 0; }
+}
+
 @media (min-width: 900px) {
   .member-flow { min-width: 0; }
 }

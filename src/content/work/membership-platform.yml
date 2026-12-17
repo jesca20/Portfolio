@@ -27,7 +27,7 @@ approach: |-
 architecture_image: ''
 architecture_alt: ''
 architecture_caption: ''
-architecture_body: ''
+architecture_body: 'Two chains feed every screen. Membership runs from a public application, through the member record and the invoice-paid step, into Stripe, and then into every count. Engagement runs from an event, through recorded attendance, into each member history and the retention screens.'
 architecture_width: 1104
 architecture_height: 1221
 modules: []
