@@ -19,8 +19,6 @@ approach: |-
   I didn't want the CRM to become another system where people manually update records, remember follow-ups, and move between tools to understand what's happening.The idea was to make the different parts of the platform work together.
 
   An action taken by a user should be able to update the relevant records, notify the right people, influence performance tracking, and trigger the next operational step — without requiring someone to manually repeat the same information across the system.This is where the automation layer becomes important.
-
-  Rather than treating leads, activities, tasks, reporting, and communication as separate features, the platform connects them through a series of automated workflows. Some run immediately when a record changes. Others run on scheduled intervals. External services handle communication, while AI can assist with processing call transcripts.
 architecture_image: /images/work/crm-architecture.png
 architecture_alt: Architecture of the internal CRM. CRM users reach a web application on Vercel, then application logic and APIs. Authentication and role-based access sit beside that path. Email, Slack, AI and Google connect at the edge. PostgreSQL on Supabase is the database, reached through a public API.
 architecture_caption: One application, a separate path for identity, and Postgres as the record.
