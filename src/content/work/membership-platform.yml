@@ -3,7 +3,7 @@ title: A Multi-Role Membership Platform
 headline: Extending an existing platform across three interconnected user experiences.
 summary: Role-specific APIs, shared services, one database.
 lede: ''
-context: ''
+context: Architecture Rebuild
 role: Full-stack work on an existing product
 stack:
   - Supabase
@@ -27,7 +27,7 @@ approach: |-
 architecture_image: ''
 architecture_alt: ''
 architecture_caption: ''
-architecture_body: 'Two chains feed every screen. Membership runs from a public application, through the member record and the invoice-paid step, into Stripe, and then into every count. Engagement runs from an event, through recorded attendance, into each member history and the retention screens.'
+architecture_body: Two chains feed every screen. Membership runs from a public application, through the member record and the invoice-paid step, into Stripe, and then into every count. Engagement runs from an event, through recorded attendance, into each member history and the retention screens.
 architecture_width: 1104
 architecture_height: 1221
 modules: []
