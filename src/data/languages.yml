@@ -1,0 +1,7 @@
+items:
+  - id: ne
+    name: Nepali
+    level: Native
+  - id: en
+    name: English
+    level: CEFR C1

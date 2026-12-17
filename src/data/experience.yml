@@ -1,0 +1,55 @@
+items:
+  - id: tdc-cto
+    role: Chief Technology Officer
+    company: The Developer Collective
+    location: Remote, Nepal
+    start: 2026-09-11
+    current: true
+    highlights:
+      - text: Re-architected multi-tenant Postgres security on Supabase. Transaction-scoped authentication with app_set_scope() and row-level security cut query latency from 9.84 s to 19.3 ms, a 99.8% gain.
+      - text: Built an AI engineering workflow with OpenClaw, Codex, OpenAI and Claude for repo-wide code review, automated patches and schema audits, cutting manual overhead by more than 40%.
+      - text: Stopped schema drift across 3 platforms with an atomic, checksum-protected SQL transfer runner, preflight RLS checks and a backward-compatible auth fallback, so releases ship with no downtime.
+      - text: Owns the SDLC, AI agent infrastructure and Slack agents, Supabase, Vercel, Stripe, automations, APIs and webhooks, security, vendors, and training the team on AI tools.
+  - id: tdc-ai-ops
+    role: AI Operations Specialist
+    company: The Developer Collective
+    location: Remote
+    start: 2026-05-23
+    end: 2026-09-12
+    current: false
+    highlights:
+      - text: Scaled test coverage from 106 to 234 test files, with 800+ automated route, SQL and unit tests and pre-deploy gates on GitHub Actions and Vercel.
+      - text: Broke business requirements into tasks and delivered them with Scrum.
+      - text: Reviewed AI-generated code for performance, security and bugs before it reached production.
+  - id: dlytica
+    role: Data Engineering Trainee
+    company: Dlytica Inc
+    location: Kathmandu
+    start: 2026-02-07
+    end: 2026-06-16
+    current: false
+    highlights:
+      - text: Managed schema changes, migration scripts and database versioning across dev and test.
+      - text: Maintained data dictionaries and schema documentation.
+  - id: treeleaf
+    role: Software Quality Analyst & Technical Support
+    company: Treeleaf Technologies
+    location: Kathmandu
+    start: 2025-07-07
+    end: 2025-11-21
+    current: false
+    highlights:
+      - text: Built 10+ AI automation pipelines with Flowcess for end-to-end chatbot workflows, cutting manual effort by about 40 to 50%.
+      - text: Built AI chatbots over 100+ knowledge sources, improving relevance and accuracy by about 30% while reducing latency and API cost.
+      - text: Validated OCR, text and image ML models across 100+ test cases, improving pipeline reliability by about 25%.
+  - id: adex
+    role: Cloud Apprentice
+    company: Adex International
+    location: ""
+    start: 2024-11-03
+    end: 2025-01-27
+    current: false
+    highlights:
+      - text: Migrated an on-prem database to Amazon RDS, with about 40% less maintenance.
+      - text: Automated infrastructure with the AWS CLI and CloudFormation, making deployments 60% faster.
+      - text: Built serverless microservices with Lambda and API Gateway.

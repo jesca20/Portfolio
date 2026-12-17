@@ -1,0 +1,70 @@
+---
+interface Props {
+  kind: 'crm' | 'membership' | 'none';
+  src?: string;
+  alt?: string;
+}
+const { kind, src = '', alt = '' } = Astro.props;
+const isVideo = /\.(mp4|webm|ogg)(\?|$)/i.test(src);
+---
+
+<div class="preview-live h-full w-full">
+  {
+    src && isVideo && (
+      <video class="h-full w-full object-cover" muted loop playsinline preload="none" data-preview>
+        <source src={src} />
+      </video>
+    )
+  }
+  {
+    src && !isVideo && (
+      <img class="h-full w-full object-cover" src={src} alt={alt} loading="lazy" decoding="async" />
+    )
+  }
+  {
+    !src && kind === 'crm' && (
+      <div class="flex h-full bg-[#f4f6fa]" aria-hidden="true">
+        <div class="w-8 shrink-0 bg-[#1c1e21]"></div>
+        <div class="preview-kanban flex-1">
+          <div class="preview-col">
+            <div class="h-1.5 w-6 rounded-full bg-[#d9d6ff]"></div>
+            <div class="preview-card"></div>
+            <div class="preview-card" style="height: 36px"></div>
+          </div>
+          <div class="preview-col">
+            <div class="h-1.5 w-8 rounded-full bg-[#cfcaf8]"></div>
+            <div class="preview-card" style="height: 42px"></div>
+            <div class="preview-card"></div>
+          </div>
+          <div class="preview-col">
+            <div class="h-1.5 w-5 rounded-full bg-[#6d5efc]"></div>
+            <div class="preview-card" style="height: 34px; background: #ece9ff"></div>
+          </div>
+        </div>
+      </div>
+    )
+  }
+  {
+    !src && kind === 'membership' && (
+      <div class="grid h-full grid-cols-3 gap-1.5 bg-[#eef1f6] p-2.5" aria-hidden="true">
+        <div class="rounded-lg bg-white p-2">
+          <div class="mb-2 h-2 w-8 rounded-full bg-[#d9d6ff]"></div>
+          <div class="h-10 rounded-md bg-[#f4f5f8]"></div>
+        </div>
+        <div class="rounded-lg bg-white p-2">
+          <div class="mb-2 h-2 w-10 rounded-full bg-[#c9c6f5]"></div>
+          <div class="preview-card"></div>
+        </div>
+        <div class="rounded-lg bg-[#1c1e21] p-2">
+          <div class="mb-2 h-2 w-8 rounded-full bg-white/40"></div>
+          <div class="h-10 rounded-md bg-white/10"></div>
+        </div>
+      </div>
+    )
+  }
+  {
+    !src && kind === 'none' && (
+      <div class="grid h-full place-items-center bg-[#eef0f5] font-mono text-xs text-faint">Preview</div>
+    )
+  }
+</div>

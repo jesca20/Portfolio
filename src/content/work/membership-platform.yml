@@ -1,0 +1,42 @@
+title: Membership Platform
+headline: Three roles, one platform underneath.
+summary: Member, Chapter Leader and Admin portals on a single membership platform. Role-specific APIs, shared services, one database.
+lede: Three front doors were already designed. They still had to behave like one product.
+context: CTO work · The Developer Collective
+role: Full-stack work on an existing product
+stack:
+  - Supabase
+  - PostgreSQL
+  - Role-based APIs
+  - Auth
+problem: |
+  Members, chapter leaders and admins each needed their own screens. They were not three products. They already shared an interface, a backend and a database. The gap was the behavior behind the screens.
+approach: |
+  Each portal was wired to an API that speaks its role. Those APIs sit on shared services and one database. New behavior was added only where a role needed it. When something broke, it was followed from the screen to the API, the data and the logs, rather than patched on the component that happened to show the error.
+architecture_image: /images/work/membership-architecture.png
+architecture_alt: Architecture of the membership platform. Platform users pass through authentication and role access, then into an Admin portal, a Chapter Leader portal or a Member portal. Each portal calls its own API. Those APIs share backend services and one database.
+architecture_caption: Three experiences, three APIs, one database.
+architecture_body: |
+  One sign-in and role layer stands in front of three experiences. Each experience has its own API. The APIs call shared services, and the services share a database. A member, a chapter leader and an admin never need their own copy of the data.
+architecture_width: 1104
+architecture_height: 1221
+modules:
+  - title: Member portal
+    body: Profiles and a directory, events, membership and billing, plus the deals, perks and referrals a member actually uses.
+  - title: Chapter leader portal
+    body: The chapter's members, its events and attendance, and the engagement work that keeps people.
+  - title: Admin portal
+    body: Members and companies, applications, events, billing, and who is allowed into the platform.
+illustration: membership
+preview: ""
+gallery: []
+ai_engineering: |
+  The codebase was already there, so the work started by reading it. AI tools helped trace a flow and draft a change. Each change was checked against the role it was for, then against the API and the database, before it was treated as done.
+
+  Generated code stayed a draft. The call about what belonged in the product stayed human.
+outcome_line: Three portals, one set of records, one place to fix a bug.
+outcome: |
+  Role-specific work runs on shared services. A production problem is followed across the stack until the cause is the thing that gets fixed.
+confidentiality: Company identity, private member information and internal operations are left off this page on purpose.
+order: 2
+published: show

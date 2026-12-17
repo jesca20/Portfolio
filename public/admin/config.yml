@@ -1,0 +1,353 @@
+# Editor for jessicatiwari.com.np. See ADMIN_GUIDE.md.
+# Sign-in uses a GitHub personal access token. Do not put the token in this file.
+
+backend:
+  name: github
+  repo: jesca20/Portfolio
+  branch: main
+  auth_methods:
+    - token
+
+app_title: Jessica Tiwari
+logo_url: /apple-touch-icon.png
+site_url: https://www.jessicatiwari.com.np
+display_url: https://www.jessicatiwari.com.np
+show_preview_links: true
+media_folder: public/uploads
+public_folder: /uploads
+locale: en
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: profile
+    label: Profile
+    description: Words on the homepage, plus email and social links. Do not add a phone number, a date of birth, or a CV.
+    files:
+      - name: profile
+        label: Profile
+        file: src/data/site.yml
+        format: yaml
+        preview_path: /
+        editor:
+          preview: false
+        fields:
+          - { label: Name, name: name, widget: string }
+          - { label: Wordmark, name: wordmark, widget: string, hint: "Top-left logo. Example: JESSICA.TIWARI" }
+          - { label: Job title, name: job_title, widget: string, hint: "Used in search results. Example: Chief Technology Officer" }
+          - { label: Monogram, name: monogram, widget: string, hint: "The letters at the top left. Example: JT" }
+          - { label: Status pill, name: status_label, widget: string, hint: "Short line with the green dot. Example: Available for opportunities" }
+          - { label: Greeting, name: greeting, widget: string, hint: "Example: Hi, I'm" }
+          - label: Rotating roles
+            name: phrases
+            widget: list
+            hint: "The line under your name types through these, one at a time."
+          - { label: Value statement, name: intro, widget: text }
+          - { label: Availability, name: availability, widget: text, hint: "The longer line under the value statement, including the Chancenkarte note if you want it public." }
+          - { label: Header button, name: connect_label, widget: string, hint: "The dark pill at the top right. It scrolls to Contact." }
+          - { label: View all label, name: view_all, widget: string }
+          - { label: Side card title, name: cta_title, widget: string }
+          - { label: Side card text, name: cta_body, widget: text }
+          - { label: Location, name: location, widget: string }
+          - { label: Short location, name: location_short, widget: string, hint: "Shown in the footer." }
+          - { label: About heading, name: about_title, widget: string }
+          - { label: About, name: about_body, widget: markdown }
+          - { label: Work heading, name: work_title, widget: string }
+          - { label: Work introduction, name: work_intro, widget: text }
+          - { label: Work footnote, name: work_note, widget: text, hint: "Room for platforms that are still in progress." }
+          - { label: Projects heading, name: projects_title, widget: string }
+          - { label: Projects introduction, name: projects_intro, widget: text }
+          - { label: Experience heading, name: experience_title, widget: string }
+          - { label: Experience introduction, name: experience_intro, widget: text }
+          - { label: Skills heading, name: skills_title, widget: string }
+          - { label: Education heading, name: education_title, widget: string }
+          - { label: Languages heading, name: languages_title, widget: string }
+          - { label: Certifications heading, name: certs_title, widget: string }
+          - { label: Certifications introduction, name: certs_intro, widget: text }
+          - { label: Contact heading, name: contact_title, widget: string }
+          - { label: Contact introduction, name: contact_intro, widget: text }
+          - { label: Primary button, name: primary_cta, widget: string, hint: "Scrolls to Work. Example: View Work" }
+          - { label: Email button, name: secondary_cta, widget: string, hint: "Opens an email to you. Example: Reach out to me" }
+          - { label: Email, name: email, widget: string }
+          - { label: Email subject, name: email_subject, widget: string, hint: "Filled in when someone clicks Reach out to me." }
+          - { label: Footer line, name: footer_blurb, widget: string }
+          - { label: Search title, name: seo_title, widget: string }
+          - { label: Search description, name: seo_description, widget: text, hint: "One or two sentences. This is what Google and link previews show." }
+          - label: Social links
+            name: socials
+            widget: list
+            label_singular: Link
+            summary: "{{fields.label}}"
+            fields:
+              - { label: Label, name: label, widget: string }
+              - label: Icon
+                name: icon
+                widget: select
+                options: [github, linkedin, mail, link]
+                hint: "GitHub and LinkedIn also appear in the header."
+              - { label: URL, name: url, widget: string }
+
+  - name: experience
+    label: Experience
+    description: Drag a role to change the order. The top role is shown first.
+    files:
+      - name: experience
+        label: Roles
+        file: src/data/experience.yml
+        format: yaml
+        preview_path: /#experience
+        editor:
+          preview: false
+        fields:
+          - label: Roles
+            name: items
+            widget: list
+            label_singular: Role
+            summary: "{{fields.role}} · {{fields.company}}"
+            collapsed: true
+            fields:
+              - { label: ID, name: id, widget: string, required: false, hint: "Short unique name, such as tdc-cto. Not shown on the site." }
+              - { label: Role, name: role, widget: string }
+              - { label: Company, name: company, widget: string }
+              - { label: Location, name: location, widget: string, required: false }
+              - label: Start date
+                name: start
+                widget: datetime
+                date_format: YYYY-MM-DD
+                time_format: false
+                picker_utc: true
+              - label: End date
+                name: end
+                widget: datetime
+                date_format: YYYY-MM-DD
+                time_format: false
+                picker_utc: true
+                required: false
+              - { label: Current role, name: current, widget: boolean, default: false, required: false }
+              - label: Impact
+                name: highlights
+                widget: list
+                label_singular: Statement
+                summary: "{{fields.text}}"
+                collapsed: true
+                required: false
+                fields:
+                  - { label: Statement, name: text, widget: text }
+
+  - name: work
+    label: Selected work
+    label_singular: Platform
+    description: Case studies. Add a platform here when you can show it. Drag the list to reorder. A hidden platform is not on the site.
+    folder: src/content/work
+    create: true
+    extension: yml
+    format: yaml
+    identifier_field: title
+    summary: "{{title}}"
+    reorder: true
+    sortable_fields:
+      - { field: order, label: Order, default_sort: asc }
+      - title
+    preview_path: "work/{{slug}}/"
+    editor:
+      preview: false
+    fields:
+      - label: Show on the site
+        name: published
+        widget: select
+        options:
+          - { label: Show, value: show }
+          - { label: Hide, value: hide }
+        default: hide
+        hint: "Choose Show when the page is ready. Hide keeps a draft off the site."
+      - { label: Title, name: title, widget: string, hint: "Short name, such as Internal CRM. Used in the page address." }
+      - { label: Headline, name: headline, widget: string, hint: "The large line at the top of the case study." }
+      - { label: Card summary, name: summary, widget: text, hint: "One or two sentences on the homepage card and in link previews." }
+      - { label: Opening, name: lede, widget: markdown, required: false }
+      - { label: Context, name: context, widget: string, required: false, hint: "Example: CTO work · The Developer Collective" }
+      - { label: Role, name: role, widget: string, required: false }
+      - { label: Stack, name: stack, widget: list, required: false }
+      - { label: Problem, name: problem, widget: markdown, required: false }
+      - { label: Approach, name: approach, widget: markdown, required: false }
+      - { label: Architecture image, name: architecture_image, widget: image, required: false }
+      - { label: Architecture image description, name: architecture_alt, widget: text, required: false, hint: "Describe the diagram for someone who cannot see it." }
+      - { label: Architecture caption, name: architecture_caption, widget: string, required: false }
+      - { label: Architecture explanation, name: architecture_body, widget: markdown, required: false }
+      - { label: Image width, name: architecture_width, widget: number, value_type: int, required: false, hint: "Optional. Pixel width of the diagram." }
+      - { label: Image height, name: architecture_height, widget: number, value_type: int, required: false }
+      - label: Modules
+        name: modules
+        widget: list
+        label_singular: Module
+        summary: "{{fields.title}}"
+        collapsed: true
+        required: false
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Description, name: body, widget: text }
+      - label: Built-in illustration
+        name: illustration
+        widget: select
+        options:
+          - { label: None, value: none }
+          - { label: CRM product overview (sample data), value: crm }
+          - { label: Membership portals (sample data), value: membership }
+        default: none
+        required: false
+        hint: "Sample-data animation on the homepage card and, for the CRM, the product picture on the case study. Choose None to rely on your own images."
+      - label: Hover preview
+        name: preview
+        widget: file
+        required: false
+        hint: "Optional short MP4, WebM, or GIF. It plays when someone hovers the card. Leave empty to use the built-in sample animation."
+      - label: Gallery
+        name: gallery
+        label_singular: Image
+        widget: list
+        summary: "{{fields.caption}}"
+        required: false
+        fields:
+          - { label: Image, name: image, widget: image }
+          - { label: Description, name: alt, widget: string, hint: "What is in the picture." }
+          - { label: Caption, name: caption, widget: string, required: false }
+      - { label: Human-led, AI-assisted, name: ai_engineering, widget: markdown, required: false }
+      - { label: Outcome line, name: outcome_line, widget: string, required: false, hint: "One strong sentence." }
+      - { label: Outcome, name: outcome, widget: markdown, required: false }
+      - { label: Confidentiality note, name: confidentiality, widget: text, required: false }
+      - label: Order
+        name: order
+        widget: number
+        value_type: int
+        required: false
+        default: 10
+        hint: "Lower numbers appear first. Dragging the list sets this for you."
+
+  - name: projects
+    label: Projects
+    description: Drag a project to reorder it. Leave a link empty to hide that button.
+    files:
+      - name: projects
+        label: Projects
+        file: src/data/projects.yml
+        format: yaml
+        preview_path: /#projects
+        editor:
+          preview: false
+        fields:
+          - label: Projects
+            name: items
+            widget: list
+            label_singular: Project
+            summary: "{{fields.title}}"
+            collapsed: true
+            fields:
+              - { label: ID, name: id, widget: string, required: false }
+              - { label: Title, name: title, widget: string }
+              - { label: Summary, name: summary, widget: text }
+              - { label: Note, name: note, widget: string, required: false, hint: "Optional flag, such as Hosted demo is offline. Leave empty to hide." }
+              - { label: Stack, name: stack, widget: list, required: false }
+              - { label: Code URL, name: code_url, widget: string, required: false, hint: "Leave empty to hide the Code button." }
+              - { label: Live URL, name: live_url, widget: string, required: false, hint: "Leave empty to hide the Live button. Do not link a demo that is asleep." }
+              - { label: Hover preview, name: preview, widget: file, required: false, hint: "Optional MP4, WebM, or GIF. Plays on hover." }
+
+  - name: skills
+    label: Skills
+    description: Drag a group to reorder it.
+    files:
+      - name: skills
+        label: Skills
+        file: src/data/skills.yml
+        format: yaml
+        preview_path: /#about
+        editor:
+          preview: false
+        fields:
+          - label: Groups
+            name: items
+            widget: list
+            label_singular: Group
+            summary: "{{fields.title}}"
+            collapsed: true
+            fields:
+              - { label: ID, name: id, widget: string, required: false }
+              - { label: Title, name: title, widget: string }
+              - { label: Summary, name: summary, widget: text, required: false }
+              - { label: Skills, name: items, widget: list, required: false }
+
+  - name: certifications
+    label: Certifications
+    description: Drag to reorder. The verify link is always visible.
+    files:
+      - name: certifications
+        label: Certifications
+        file: src/data/certifications.yml
+        format: yaml
+        preview_path: /#certifications
+        editor:
+          preview: false
+        fields:
+          - label: Certifications
+            name: items
+            widget: list
+            label_singular: Certification
+            summary: "{{fields.title}}"
+            collapsed: true
+            fields:
+              - { label: ID, name: id, widget: string, required: false }
+              - { label: Title, name: title, widget: string }
+              - { label: Issuer, name: issuer, widget: string, required: false }
+              - { label: Year, name: year, widget: string, required: false }
+              - { label: Verify URL, name: verify_url, widget: string, hint: "Public page a recruiter can open." }
+              - { label: Badge image, name: badge, widget: image, required: false, hint: "Optional. Use a small image, or leave this empty." }
+
+  - name: education
+    label: Education
+    description: Drag to reorder.
+    files:
+      - name: education
+        label: Education
+        file: src/data/education.yml
+        format: yaml
+        preview_path: /#about
+        editor:
+          preview: false
+        fields:
+          - label: Education
+            name: items
+            widget: list
+            label_singular: Entry
+            summary: "{{fields.degree}}"
+            collapsed: true
+            fields:
+              - { label: ID, name: id, widget: string, required: false }
+              - { label: Degree, name: degree, widget: string }
+              - { label: School, name: school, widget: string }
+              - { label: Location, name: location, widget: string, required: false }
+              - { label: Start year, name: start, widget: string, required: false }
+              - { label: End year, name: end, widget: string, required: false }
+              - { label: Note, name: note, widget: string, required: false }
+
+  - name: languages
+    label: Languages
+    description: Drag to reorder.
+    files:
+      - name: languages
+        label: Languages
+        file: src/data/languages.yml
+        format: yaml
+        preview_path: /#about
+        editor:
+          preview: false
+        fields:
+          - label: Languages
+            name: items
+            widget: list
+            label_singular: Language
+            summary: "{{fields.name}}"
+            collapsed: true
+            fields:
+              - { label: ID, name: id, widget: string, required: false }
+              - { label: Language, name: name, widget: string }
+              - { label: Level, name: level, widget: string, required: false }

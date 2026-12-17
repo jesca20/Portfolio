@@ -1,0 +1,251 @@
+---
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { plainText } from '../lib/markdown';
+
+interface Props {
+  title: string;
+  description: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  ogImage?: string;
+}
+
+const { title, description, jsonLd, ogImage = '/og.png' } = Astro.props;
+const desc = plainText(description).slice(0, 200);
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = new URL(ogImage, Astro.site);
+const json = jsonLd
+  ? JSON.stringify(jsonLd).replace(/</g, '\\u003c')
+  : '';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={desc} />
+    <meta name="author" content="Jessica Tiwari" />
+    <link rel="canonical" href={canonical.href} />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101010" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Jessica Tiwari" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={image.href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={desc} />
+    <meta name="twitter:image" content={image.href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link
+      rel="preload"
+      href="/fonts/inter-tight-latin-800-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/inter-tight-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <ClientRouter />
+    <script is:inline>
+      try {
+        if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('js');
+        }
+      } catch (error) {
+        /* storage unavailable */
+      }
+    </script>
+    {json && <script type="application/ld+json" set:html={json} />}
+  </head>
+  <body>
+    <div class="progress" data-progress></div>
+    <div class="cursor-dot" data-cursor></div>
+    <a class="skip" href="#content">Skip to content</a>
+    <Header />
+    <main id="content">
+      <slot />
+    </main>
+    <Footer />
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var toggle = document.querySelector('[data-theme-toggle]');
+        function label(dark) {
+          if (!toggle) return;
+          toggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
+          toggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+        }
+        label(root.classList.contains('dark'));
+        if (toggle) {
+          toggle.addEventListener('click', function () {
+            var dark = !root.classList.contains('dark');
+            root.classList.toggle('dark', dark);
+            try {
+              localStorage.setItem('theme', dark ? 'dark' : 'light');
+            } catch (error) {
+              /* ignore */
+            }
+            label(dark);
+          });
+        }
+        document.querySelectorAll('[data-copy]').forEach(function (button) {
+          button.addEventListener('click', function () {
+            var value = button.getAttribute('data-copy') || '';
+            var status = button.querySelector('[data-copy-label]');
+            var original = status ? status.textContent : '';
+            function done(message) {
+              if (status) status.textContent = message;
+              window.setTimeout(function () {
+                if (status) status.textContent = original;
+              }, 2000);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(value).then(function () {
+                done('Copied');
+              }).catch(function () {
+                done('Select the email');
+              });
+            } else {
+              done('Select the email');
+            }
+          });
+        });
+        document.querySelectorAll('details a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            var parent = link.closest('details');
+            if (parent) parent.open = false;
+          });
+        });
+        document.addEventListener('keydown', function (event) {
+          if (event.key !== 'Escape') return;
+          document.querySelectorAll('details[open]').forEach(function (item) {
+            item.open = false;
+          });
+        });
+      })();
+    </script>
+    <script is:inline>
+      (function () {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        if (fine && !reduce) document.documentElement.classList.add('has-cursor');
+        var cursor = document.querySelector('[data-cursor]');
+        var progress = document.querySelector('[data-progress]');
+        var io;
+
+        function boot() {
+          if (io) io.disconnect();
+          io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add('is-in');
+              if (entry.target.hasAttribute('data-draw')) entry.target.classList.add('is-drawn');
+              io.unobserve(entry.target);
+            });
+          }, { threshold: 0.18 });
+          document.querySelectorAll('.reveal, [data-draw]').forEach(function (el) { io.observe(el); });
+
+          document.querySelectorAll('[data-tilt]').forEach(function (card) {
+            if (card.dataset.bound) return;
+            card.dataset.bound = '1';
+            card.addEventListener('mousemove', function (event) {
+              if (reduce) return;
+              var box = card.getBoundingClientRect();
+              var x = (event.clientX - box.left) / box.width - 0.5;
+              var y = (event.clientY - box.top) / box.height - 0.5;
+              card.style.setProperty('--ry', (x * 7) + 'deg');
+              card.style.setProperty('--rx', (-y * 7) + 'deg');
+            });
+            card.addEventListener('mouseleave', function () {
+              card.style.setProperty('--ry', '0deg');
+              card.style.setProperty('--rx', '0deg');
+            });
+            var video = card.querySelector('video');
+            if (video) {
+              card.addEventListener('mouseenter', function () { video.play(); });
+              card.addEventListener('mouseleave', function () { video.pause(); });
+            }
+          });
+
+          var node = document.querySelector('[data-typewriter]');
+          if (node && !reduce && !node.dataset.typing) {
+            var phrases = [];
+            try { phrases = JSON.parse(node.getAttribute('data-phrases') || '[]'); } catch (error) { phrases = []; }
+            if (phrases.length > 1) {
+              node.dataset.typing = '1';
+              var index = 0;
+              var count = phrases[0].length;
+              var deleting = false;
+              var step = function () {
+                var word = phrases[index];
+                count += deleting ? -1 : 1;
+                if (count < 0) count = 0;
+                node.textContent = word.slice(0, count);
+                var delay = deleting ? 36 : 72;
+                if (!deleting && count >= word.length) {
+                  deleting = true;
+                  delay = 1400;
+                } else if (deleting && count <= 0) {
+                  deleting = false;
+                  index = (index + 1) % phrases.length;
+                  delay = 280;
+                }
+                window.setTimeout(step, delay);
+              };
+              window.setTimeout(step, 900);
+            }
+          }
+          mark();
+        }
+
+        function mark() {
+          var ids = ['home', 'work', 'skills', 'about', 'experience', 'projects', 'contact'];
+          var current = 'home';
+          ids.forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el && el.getBoundingClientRect().top < 160) current = id;
+          });
+          document.querySelectorAll('[data-nav]').forEach(function (link) {
+            var on = link.getAttribute('data-nav') === '#' + current;
+            link.classList.toggle('is-active', on);
+            if (on) link.setAttribute('aria-current', 'true');
+            else link.removeAttribute('aria-current');
+          });
+        }
+
+        if (cursor && fine && !reduce) {
+          window.addEventListener('pointermove', function (event) {
+            cursor.style.transform = 'translate(' + event.clientX + 'px,' + event.clientY + 'px)';
+          }, { passive: true });
+        }
+        window.addEventListener('scroll', function () {
+          if (progress) {
+            var max = document.documentElement.scrollHeight - window.innerHeight;
+            progress.style.transform = 'scaleX(' + (max > 0 ? window.scrollY / max : 0) + ')';
+          }
+          mark();
+        }, { passive: true });
+        document.addEventListener('astro:page-load', boot);
+        boot();
+      })();
+    </script>
+  </body>
+</html>

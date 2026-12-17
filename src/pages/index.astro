@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import HomeBand from '../components/HomeBand.astro';
+import About from '../components/About.astro';
+import WorkList from '../components/WorkList.astro';
+import Projects from '../components/Projects.astro';
+import Experience from '../components/Experience.astro';
+import Certifications from '../components/Certifications.astro';
+import Contact from '../components/Contact.astro';
+import { personJsonLd, site } from '../lib/content';
+---
+
+<Base title={site.seo_title} description={site.seo_description} jsonLd={personJsonLd()}>
+  <Hero />
+  <WorkList />
+  <HomeBand />
+  <About />
+  <Projects />
+  <Experience />
+  <Certifications />
+  <Contact />
+</Base>

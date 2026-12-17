@@ -1,0 +1,82 @@
+---
+import { education, languages, site, skills } from '../lib/content';
+import { renderMarkdown } from '../lib/markdown';
+
+const about = renderMarkdown(site.about_body);
+---
+
+<section id="about" class="scroll-mt-20 py-20 sm:py-28">
+  <div class="wrap">
+    <h2 class="section-title">{site.about_title}</h2>
+    <div class="mt-8 grid gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(16rem,0.8fr)] lg:gap-16">
+      <div>
+        {site.location && <p class="text-sm font-medium text-ink">{site.location}</p>}
+        {about && <div class="rich mt-4 max-w-2xl text-muted" set:html={about} />}
+      </div>
+      <div class="grid gap-8">
+        {
+          education.length > 0 && (
+            <div>
+              <h3 class="font-mono text-xs uppercase tracking-[0.14em] text-faint">{site.education_title}</h3>
+              <ul class="mt-4 grid gap-4">
+                {education.map((item) => (
+                  <li>
+                    <p class="font-semibold tracking-tight">{item.degree}</p>
+                    <p class="text-sm text-muted">
+                      {item.school}
+                      {item.location ? ` · ${item.location}` : ''}
+                    </p>
+                    {(item.start || item.end) && (
+                      <p class="text-sm text-faint">
+                        {item.start}
+                        {item.end ? ` — ${item.end}` : ''}
+                      </p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+        {
+          languages.length > 0 && (
+            <div>
+              <h3 class="font-mono text-xs uppercase tracking-[0.14em] text-faint">{site.languages_title}</h3>
+              <ul class="mt-4 grid gap-2">
+                {languages.map((item) => (
+                  <li class="flex items-baseline justify-between gap-4 text-sm">
+                    <span class="font-medium">{item.name}</span>
+                    <span class="text-muted">{item.level}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+      </div>
+    </div>
+
+    {
+      skills.length > 0 && (
+        <div class="mt-16">
+          <h3 class="section-title text-[clamp(1.7rem,3vw,2.4rem)]">{site.skills_title}</h3>
+          <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {skills.map((group) => (
+              <li class="card p-5">
+                <h4 class="text-lg font-semibold tracking-tight">{group.title}</h4>
+                {group.summary && <p class="mt-2 text-sm text-muted">{group.summary}</p>}
+                {group.items.length > 0 && (
+                  <ul class="mt-4 flex flex-wrap gap-2">
+                    {group.items.map((item) => (
+                      <li class="tag">{item}</li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </div>
+</section>
