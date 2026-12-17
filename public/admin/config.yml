@@ -164,7 +164,7 @@ collections:
       - { label: Headline, name: headline, widget: string, hint: "The large line at the top of the case study." }
       - { label: Card summary, name: summary, widget: text, hint: "One or two sentences on the homepage card and in link previews." }
       - { label: Opening, name: lede, widget: markdown, required: false }
-      - { label: Context, name: context, widget: string, required: false, hint: "Example: CTO work · The Developer Collective" }
+      - { label: Context, name: context, widget: string, required: false, hint: "Example: The Developer Collective" }
       - { label: Role, name: role, widget: string, required: false }
       - { label: Stack, name: stack, widget: list, required: false }
       - { label: Problem, name: problem, widget: markdown, required: false }

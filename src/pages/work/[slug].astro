@@ -17,6 +17,8 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
+const preview = entry.data.preview || '';
+const previewIsVideo = /\.(mp4|webm|ogg)(\?|$)/i.test(preview);
 const studies = (await getCollection('work'))
   .filter((item) => item.data.published && item.data.title)
   .sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title));
@@ -52,20 +54,14 @@ const jsonLd = {
           {data.headline || data.title}
         </h1>
         {data.lede && <div class="rich mt-6 max-w-3xl text-lg text-muted" set:html={renderMarkdown(data.lede)} />}
-        <dl class="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-sm">
-          {data.role && (
+        {data.role && (
+          <dl class="mt-6 text-sm">
             <div>
               <dt class="font-mono text-[11px] uppercase tracking-[0.12em] text-faint">Role</dt>
               <dd class="mt-1">{data.role}</dd>
             </div>
-          )}
-          {data.title && (
-            <div>
-              <dt class="font-mono text-[11px] uppercase tracking-[0.12em] text-faint">Platform</dt>
-              <dd class="mt-1">{data.title}</dd>
-            </div>
-          )}
-        </dl>
+          </dl>
+        )}
         {data.stack.length > 0 && (
           <ul class="mt-6 flex flex-wrap gap-2">
             {data.stack.map((item) => (
@@ -74,6 +70,42 @@ const jsonLd = {
           </ul>
         )}
       </header>
+
+      {preview && (
+        <section class="mt-12">
+          <h2 class="text-sm font-mono uppercase tracking-[0.14em] text-faint">What it looks like</h2>
+          {previewIsVideo ? (
+            <video
+              class="mt-6 aspect-video w-full rounded-2xl border border-line bg-[#111]"
+              controls
+              playsinline
+              preload="metadata"
+              src={preview}
+              aria-label={`Walkthrough of ${data.title}`}
+            />
+          ) : (
+            <img
+              class="mt-6 h-auto w-full rounded-2xl border border-line"
+              src={preview}
+              alt={`Walkthrough of ${data.title}`}
+            />
+          )}
+        </section>
+      )}
+
+      {data.modules.some((item) => item.title) && (
+        <section class="mt-14">
+          <h2 class="text-sm font-mono uppercase tracking-[0.14em] text-faint">Modules</h2>
+          <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {data.modules.filter((item) => item.title).map((item) => (
+              <li class="card p-5">
+                <h3 class="font-semibold tracking-tight">{item.title}</h3>
+                {item.body && <p class="mt-2 text-sm text-muted">{item.body}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {(data.problem || data.approach) && (
         <div class="mt-14 grid gap-10 border-t border-line pt-10 lg:grid-cols-2">
@@ -99,6 +131,9 @@ const jsonLd = {
             <div class="rich mt-4 max-w-3xl text-muted" set:html={renderMarkdown(data.architecture_body)} />
           )}
           <ArchitectureDiagram kind={data.illustration === 'membership' || data.illustration === 'crm' ? data.illustration : 'none'} />
+          {!data.architecture_image && data.architecture_caption && (
+            <p class="mt-3 max-w-3xl text-sm text-faint">{data.architecture_caption}</p>
+          )}
           {data.architecture_image && (
             <figure class="mt-6">
               <img
@@ -117,21 +152,7 @@ const jsonLd = {
         </section>
       )}
 
-      {data.modules.some((item) => item.title) && (
-        <section class="mt-14">
-          <h2 class="text-sm font-mono uppercase tracking-[0.14em] text-faint">Modules</h2>
-          <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {data.modules.filter((item) => item.title).map((item) => (
-              <li class="card p-5">
-                <h3 class="font-semibold tracking-tight">{item.title}</h3>
-                {item.body && <p class="mt-2 text-sm text-muted">{item.body}</p>}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {data.illustration === 'crm' && (
+      {data.illustration === 'crm' && !preview && (
         <section class="mt-14">
           <h2 class="text-sm font-mono uppercase tracking-[0.14em] text-faint">What it looks like</h2>
           <div class="mt-6">

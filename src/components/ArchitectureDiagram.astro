@@ -6,91 +6,79 @@ const { kind } = Astro.props;
 ---
 
 {
-  kind !== 'none' && (
+  kind === 'crm' && (
+    <div class="card mt-6 p-5 sm:p-8" role="img" aria-label="Architecture of the internal CRM. Users reach one web application on Vercel. The interface and the APIs sit in the middle. Sign-in and roles, email, Slack, AI, and Google sit beside that path. Postgres on Supabase is the record.">
+      <div class="mx-auto grid max-w-2xl gap-3">
+        <p class="mx-auto rounded-full border border-line px-4 py-2 text-sm font-semibold">CRM users</p>
+        <div class="rounded-2xl border border-line p-4">
+          <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-faint">Application</p>
+          <ul class="mt-3 grid gap-2 text-sm">
+            <li class="rounded-xl bg-soft px-3 py-2"><span class="font-medium">Web application</span> <span class="text-muted">· Vercel</span></li>
+            <li class="rounded-xl bg-soft px-3 py-2 font-medium">Interface and workflows</li>
+            <li class="rounded-xl bg-soft px-3 py-2 font-medium">APIs and business rules</li>
+          </ul>
+        </div>
+        <ul class="grid gap-3 sm:grid-cols-3">
+          <li class="rounded-xl border border-line p-3 text-sm">
+            <p class="font-medium">Sign-in and roles</p>
+            <p class="mt-1 text-muted">Supabase Auth</p>
+          </li>
+          <li class="rounded-xl border border-line p-3 text-sm">
+            <p class="font-medium">Email, Slack, AI, Google</p>
+            <p class="mt-1 text-muted">Connected at the edge</p>
+          </li>
+          <li class="rounded-xl border border-line p-3 text-sm">
+            <p class="font-medium">Postgres</p>
+            <p class="mt-1 text-muted">Supabase</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  )
+}
+{
+  kind === 'membership' && (
     <div class="flow card mt-6 p-4 sm:p-6" data-draw>
       <svg viewBox="0 0 760 420" role="img" class="h-auto w-full">
-        <title>
-          {kind === 'crm'
-            ? 'Animated architecture of the internal CRM'
-            : 'Animated architecture of the membership platform'}
-        </title>
-        {kind === 'crm' ? (
-          <g fill="none" stroke="currentColor" stroke-width="1.4">
-            <path class="wire" d="M380 62 V118" />
-            <path class="wire" d="M380 168 V230" />
-            <path class="wire" d="M300 255 H125 V300" />
-            <path class="wire" d="M460 255 H630 V300" />
-            <path class="wire" d="M380 300 V360" />
+        <title>Animated architecture of the membership platform</title>
+        <g fill="none" stroke="currentColor" stroke-width="1.4">
+          <path class="wire" d="M380 58 V110" />
+          <path class="wire" d="M380 160 H160 V210" />
+          <path class="wire" d="M380 160 V210" />
+          <path class="wire" d="M380 160 H600 V210" />
+          <path class="wire" d="M160 250 V310" />
+          <path class="wire" d="M380 250 V310" />
+          <path class="wire" d="M600 250 V310" />
+          <path class="wire" d="M160 350 H380" />
+          <path class="wire" d="M600 350 H380" />
+          <path class="wire" d="M380 350 V390" />
+        </g>
+        <g fill="var(--card)" stroke="var(--line)">
+          <g class="node">
+            <rect x="290" y="16" width="180" height="42" rx="21" />
+            <text x="380" y="42" text-anchor="middle" fill="currentColor" stroke="none" font-size="13">Platform users</text>
           </g>
-        ) : (
-          <g>
-            <path class="wire" d="M380 58 V110" />
-            <path class="wire" d="M380 160 H160 V210" />
-            <path class="wire" d="M380 160 V210" />
-            <path class="wire" d="M380 160 H600 V210" />
-            <path class="wire" d="M160 250 V310" />
-            <path class="wire" d="M380 250 V310" />
-            <path class="wire" d="M600 250 V310" />
-            <path class="wire" d="M160 350 H380" />
-            <path class="wire" d="M600 350 H380" />
-            <path class="wire" d="M380 350 V390" />
+          <g class="node" style="transition-delay: .12s">
+            <rect x="280" y="110" width="200" height="46" rx="14" />
+            <text x="380" y="138" text-anchor="middle" fill="currentColor" stroke="none" font-size="13">Auth and roles</text>
           </g>
-        )}
-        {kind === 'crm' ? (
-          <g class="nodes" fill="var(--card)" stroke="var(--line)">
-            <g class="node">
-              <rect x="300" y="18" width="160" height="44" rx="22" />
-              <text x="380" y="45" text-anchor="middle" fill="currentColor" stroke="none" font-size="13">CRM users</text>
-            </g>
-            <g class="node" style="transition-delay: .15s">
-              <rect x="290" y="118" width="180" height="50" rx="14" />
-              <text x="380" y="148" text-anchor="middle" fill="currentColor" stroke="none" font-size="13">Web application</text>
-            </g>
-            <g class="node" style="transition-delay: .3s">
-              <rect x="275" y="230" width="210" height="50" rx="14" />
-              <text x="380" y="260" text-anchor="middle" fill="currentColor" stroke="none" font-size="13">Application logic</text>
-            </g>
-            <g class="node" style="transition-delay: .45s">
-              <rect x="40" y="300" width="170" height="50" rx="14" />
-              <text x="125" y="330" text-anchor="middle" fill="currentColor" stroke="none" font-size="13">Auth and roles</text>
-            </g>
-            <g class="node" style="transition-delay: .45s">
-              <rect x="540" y="300" width="180" height="50" rx="14" />
-              <text x="630" y="330" text-anchor="middle" fill="currentColor" stroke="none" font-size="13">Email, Slack, AI</text>
-            </g>
-            <g class="node" style="transition-delay: .6s">
-              <rect x="290" y="360" width="180" height="44" rx="22" />
-              <text x="380" y="387" text-anchor="middle" fill="currentColor" stroke="none" font-size="13">Postgres</text>
-            </g>
+          <g class="node" style="transition-delay: .28s">
+            <rect x="40" y="210" width="150" height="44" rx="12" />
+            <text x="115" y="237" text-anchor="middle" fill="currentColor" stroke="none" font-size="13">Admin</text>
           </g>
-        ) : (
-          <g fill="var(--card)" stroke="var(--line)">
-            <g class="node">
-              <rect x="290" y="16" width="180" height="42" rx="21" />
-              <text x="380" y="42" text-anchor="middle" fill="currentColor" stroke="none" font-size="13">Platform users</text>
-            </g>
-            <g class="node" style="transition-delay: .12s">
-              <rect x="280" y="110" width="200" height="46" rx="14" />
-              <text x="380" y="138" text-anchor="middle" fill="currentColor" stroke="none" font-size="13">Auth and roles</text>
-            </g>
-            <g class="node" style="transition-delay: .28s">
-              <rect x="40" y="210" width="150" height="44" rx="12" />
-              <text x="115" y="237" text-anchor="middle" fill="currentColor" stroke="none" font-size="13">Admin</text>
-            </g>
-            <g class="node" style="transition-delay: .28s">
-              <rect x="300" y="210" width="160" height="44" rx="12" />
-              <text x="380" y="237" text-anchor="middle" fill="currentColor" stroke="none" font-size="13">Chapter leader</text>
-            </g>
-            <g class="node" style="transition-delay: .28s">
-              <rect x="560" y="210" width="150" height="44" rx="12" />
-              <text x="635" y="237" text-anchor="middle" fill="currentColor" stroke="none" font-size="13">Member</text>
-            </g>
-            <g class="node" style="transition-delay: .5s">
-              <rect x="250" y="348" width="260" height="42" rx="12" />
-              <text x="380" y="374" text-anchor="middle" fill="currentColor" stroke="none" font-size="13">Shared services and database</text>
-            </g>
+          <g class="node" style="transition-delay: .28s">
+            <rect x="300" y="210" width="160" height="44" rx="12" />
+            <text x="380" y="237" text-anchor="middle" fill="currentColor" stroke="none" font-size="13">Chapter leader</text>
           </g>
-        )}
+          <g class="node" style="transition-delay: .28s">
+            <rect x="560" y="210" width="150" height="44" rx="12" />
+            <text x="635" y="237" text-anchor="middle" fill="currentColor" stroke="none" font-size="13">Member</text>
+          </g>
+          <g class="node" style="transition-delay: .5s">
+            <rect x="250" y="348" width="260" height="42" rx="12" />
+            <text x="380" y="374" text-anchor="middle" fill="currentColor" stroke="none" font-size="13">Shared services and database</text>
+          </g>
+        </g>
       </svg>
     </div>
   )
