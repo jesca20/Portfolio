@@ -1,3 +1,4 @@
+published: show
 title: Internal CRM
 headline: A CRM shaped around the sales team, not a template.
 summary: An internal CRM designed from a one-line request. Leads, pipeline, members, companies and activity, on a stack a team can operate.
@@ -10,19 +11,18 @@ stack:
   - PostgreSQL
   - Auth
   - APIs
-problem: |
+problem: |-
   "We need a CRM" does not say which CRM. A product built for every company would have arrived with modules nobody on this team would open.
 
   Sales needed to move leads, keep member and company records straight, see what happened last, and read a few numbers without exporting a spreadsheet. The system had to fit that work, and then stop.
-approach: |
+approach: |-
   The shape came from using established CRMs, including HubSpot and Salesforce, and then cutting. Pipelines, lifecycle stages, roles, activity and a small report stayed. Everything that did not serve this operation was left out.
 
   That was written down before it was built: the modules, the workflows, the schema, the APIs, and who can see what. The application then went up across the interface, the API, the database and the release.
 architecture_image: /images/work/crm-architecture.png
 architecture_alt: Architecture of the internal CRM. CRM users reach a web application on Vercel, then application logic and APIs. Authentication and role-based access sit beside that path. Email, Slack, AI and Google connect at the edge. PostgreSQL on Supabase is the database, reached through a public API.
 architecture_caption: One application, a separate path for identity, and Postgres as the record.
-architecture_body: |
-  A person signs in to one web application. The interface talks to a layer that holds the business rules and the API. Identity and role checks sit beside that path, not copied into every screen. Postgres, through Supabase, is the record. Email, Slack, AI and Google connect at the edge, so the core stays about the sales workflow.
+architecture_body: A person signs in to one web application. The interface talks to a layer that holds the business rules and the API. Identity and role checks sit beside that path, not copied into every screen. Postgres, through Supabase, is the record. Email, Slack, AI and Google connect at the edge, so the core stays about the sales workflow.
 architecture_width: 1104
 architecture_height: 1083
 modules:
@@ -39,15 +39,13 @@ modules:
   - title: Roles and admin
     body: Access by role, and a place to configure the system without a developer in the loop.
 illustration: crm
-preview: ""
+preview: /uploads/crm-showcase-v4.mp4
 gallery: []
-ai_engineering: |
+ai_engineering: |-
   AI tools sat inside the build, not in charge of it. A change started from the requirement and the part of the system it touched. Generated code was read against that workflow, tried by hand, and followed through the API, the database or the logs when something misbehaved. A generic suggestion was sent back.
 
   The tools bought speed. The decisions about the product stayed human.
 outcome_line: An undefined request, shipped as a product a team can run.
-outcome: |
-  Its own modules, its own schema, and a path from the editor to production. Discovery, data and access were one piece of work, not three handoffs.
+outcome: Its own modules, its own schema, and a path from the editor to production. Discovery, data and access were one piece of work, not three handoffs.
 confidentiality: The product name, any client, and internal business data are left off this page on purpose.
 order: 1
-published: show
