@@ -12,6 +12,7 @@ items:
       - Airflow
     code_url: https://github.com/jesca20/cryptoflow
     live_url: ""
+    preview: ""
   - id: voice-assistant
     title: Voice Assistant
     summary: A Python voice assistant for search, web tasks, email commands and reminders, using speech recognition and text to speech.
@@ -22,6 +23,7 @@ items:
       - Text to speech
     code_url: https://github.com/jesca20/voice-assistant-using-python
     live_url: ""
+    preview: ""
   - id: job-recommendation
     title: Job Recommendation Platform
     summary: Reads a résumé, matches skills to job listings, and tracks applications. The hosted demo is offline, so the repository is the thing to open.
@@ -32,6 +34,7 @@ items:
       - Matching
     code_url: https://github.com/jesca20/Job-Recommendation-Platform
     live_url: ""
+    preview: ""
   - id: ez-grades
     title: EZ Grades
     summary: A grade tracker for students, with a study space for practice questions and flashcards.
@@ -42,3 +45,4 @@ items:
       - AI
     code_url: ""
     live_url: https://ez-grades.github.io/easy-grades/
+    preview: ""

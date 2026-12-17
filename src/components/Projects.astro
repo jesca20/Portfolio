@@ -9,7 +9,12 @@ import { projects, site } from '../lib/content';
     <ul class="mt-10 grid gap-5 md:grid-cols-2">
       {
         projects.map((project) => (
-          <li class="card flex flex-col p-6">
+          <li class="card flex flex-col p-6" data-tilt>
+            {project.preview && (
+              <video class="mb-4 aspect-video w-full rounded-xl object-cover" muted loop playsinline preload="none">
+                <source src={project.preview} />
+              </video>
+            )}
             <h3 class="text-xl font-bold tracking-tight">{project.title}</h3>
             {project.summary && <p class="mt-3 text-sm text-muted sm:text-base">{project.summary}</p>}
             {project.note && <p class="mt-3 text-sm font-medium text-ink">{project.note}</p>}

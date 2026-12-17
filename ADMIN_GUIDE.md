@@ -46,6 +46,17 @@ If a save does not appear, open the **Actions** tab. The last successful version
 
 Do not turn on a branch rule that blocks you from pushing straight to `main`. The editor publishes by committing to `main`. A rule that forces a pull request will stop saves from going out.
 
+## Homepage motion
+
+A few extra fields sit on **Profile**:
+
+- **Status pill** is the short line with the green dot.
+- **Rotating roles** are the phrases that type under your name. Add, remove, or drag them.
+- **Header button** is the dark pill at the top right.
+- **Side card title** and **Side card text** are the card beside the experience list.
+
+On a platform or a project, **Hover preview** is an optional short video or GIF. It plays when someone hovers the card. Leave it empty and the CRM or membership card uses the built-in sample animation. Set **Built-in illustration** to None when you would rather show only your own images.
+
 ## Change the homepage text
 
 Open **Profile**.

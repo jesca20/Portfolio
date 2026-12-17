@@ -69,7 +69,11 @@ const work = defineCollection({
     architecture_width: optionalNumber,
     architecture_height: optionalNumber,
     modules,
-    illustration: z.preprocess((value) => (value === 'crm' ? 'crm' : 'none'), z.enum(['none', 'crm'])),
+    illustration: z.preprocess(
+      (value) => (value === 'crm' || value === 'membership' ? value : 'none'),
+      z.enum(['none', 'crm', 'membership']),
+    ),
+    preview: text,
     gallery,
     ai_engineering: text,
     outcome_line: text,

@@ -2,10 +2,21 @@ name: Jessica Tiwari
 wordmark: JESSICA.TIWARI
 job_title: Chief Technology Officer
 role: CTO · AI Engineer · AWS Solutions Architect
+monogram: JT
+status_label: Available for opportunities
+greeting: Hi, I'm
 headline_line1: Building the next
 headline_line2: product platform.
-intro: Hi, I'm **Jessica Tiwari**. I specialize in high-trust platforms, from multi-tenant data and access rules to the engineering that keeps a release boring.
+phrases:
+  - Chief Technology Officer
+  - AI Engineer
+  - AWS Solutions Architect
+intro: I take an unclear product through to a system a team can run. Multi-tenant Postgres, access rules, and engineering that stays human-led.
 availability: Open to opportunities in Germany. German Chancenkarte (Opportunity Card) holder.
+connect_label: Let's Connect
+view_all: View all
+cta_title: Let's build something that holds up
+cta_body: Open to new work, including opportunities in Germany. I hold a German Chancenkarte.
 location: Based in Nepal, working remotely for a US company.
 location_short: Nepal · Remote
 about_title: About
@@ -13,7 +24,7 @@ about_body: |
   Chief Technology Officer at The Developer Collective, working remotely from Nepal for a US company. The work is taking a platform from an unclear requirement to something a team can run: the data model, who can see what, and a release that does not drift.
 
   Day to day that is Postgres, product engineering, and an AI workflow that reviews and patches the codebase with a person still making the calls. I am an AWS Certified Solutions Architect, and I still build data pipelines when that is the right tool.
-work_title: Work
+work_title: Featured work
 work_intro: Platforms from CTO work at The Developer Collective. Client names and internal data stay off this page.
 work_note: More platforms are in progress. They will be added here once they can be shown.
 projects_title: Projects

@@ -13,10 +13,18 @@ export interface SiteContent {
   wordmark: string;
   job_title: string;
   role: string;
+  monogram: string;
+  status_label: string;
+  greeting: string;
   headline_line1: string;
   headline_line2: string;
+  phrases: string[];
   intro: string;
   availability: string;
+  connect_label: string;
+  view_all: string;
+  cta_title: string;
+  cta_body: string;
   location: string;
   location_short: string;
   about_title: string;
@@ -64,6 +72,7 @@ export interface ProjectItem {
   stack: string[];
   code_url: string;
   live_url: string;
+  preview: string;
 }
 
 export interface SkillGroup {
@@ -152,10 +161,18 @@ export const site: SiteContent = {
   wordmark: fallback(str(siteRaw.wordmark), 'JESSICA.TIWARI'),
   job_title: fallback(str(siteRaw.job_title), 'Chief Technology Officer'),
   role: fallback(str(siteRaw.role), 'CTO · AI Engineer · AWS Solutions Architect'),
+  monogram: fallback(str(siteRaw.monogram), 'JT'),
+  status_label: fallback(str(siteRaw.status_label), 'Available for opportunities'),
+  greeting: fallback(str(siteRaw.greeting), "Hi, I'm"),
   headline_line1: fallback(str(siteRaw.headline_line1), 'Building the next'),
   headline_line2: fallback(str(siteRaw.headline_line2), 'product platform.'),
+  phrases: lines(siteRaw.phrases).length ? lines(siteRaw.phrases) : ['Chief Technology Officer'],
   intro: str(siteRaw.intro),
   availability: str(siteRaw.availability),
+  connect_label: fallback(str(siteRaw.connect_label), "Let's Connect"),
+  view_all: fallback(str(siteRaw.view_all), 'View all'),
+  cta_title: fallback(str(siteRaw.cta_title), "Let's build something that holds up"),
+  cta_body: str(siteRaw.cta_body),
   location: str(siteRaw.location),
   location_short: str(siteRaw.location_short),
   about_title: fallback(str(siteRaw.about_title), 'About'),
@@ -212,6 +229,7 @@ export const projects: ProjectItem[] = items(loadYaml('projects.yml'), (row, ind
   stack: lines(row.stack),
   code_url: str(row.code_url),
   live_url: str(row.live_url),
+  preview: str(row.preview),
 })).filter((row) => row.title);
 
 export const skills: SkillGroup[] = items(loadYaml('skills.yml'), (row, index) => ({

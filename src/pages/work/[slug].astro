@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import CrmIllustration from '../../components/CrmIllustration.astro';
+import ArchitectureDiagram from '../../components/ArchitectureDiagram.astro';
 import { site } from '../../lib/content';
 import { renderMarkdown } from '../../lib/markdown';
 
@@ -97,6 +98,7 @@ const jsonLd = {
           {data.architecture_body && (
             <div class="rich mt-4 max-w-3xl text-muted" set:html={renderMarkdown(data.architecture_body)} />
           )}
+          <ArchitectureDiagram kind={data.illustration === 'membership' || data.illustration === 'crm' ? data.illustration : 'none'} />
           {data.architecture_image && (
             <figure class="mt-6">
               <img

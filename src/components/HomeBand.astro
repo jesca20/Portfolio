@@ -1,0 +1,56 @@
+---
+import { experience, formatRange, mailto, site, skills } from '../lib/content';
+
+const tiles = skills.flatMap((group) => group.items).slice(0, 8);
+const roles = experience.slice(0, 4);
+---
+
+<section id="skills" class="scroll-mt-20 py-8 sm:py-12">
+  <div class="wrap">
+    <div class="band">
+      <div class="reveal">
+        <h2 class="text-lg font-extrabold tracking-tight">{site.skills_title}</h2>
+        <p class="mt-1 text-sm text-muted">The tools behind the current work.</p>
+        <ul class="stack-grid mt-4">
+          {
+            tiles.map((item) => (
+              <li>
+                <div class="stack-tile px-1 text-center text-[11px] leading-tight" title={item}>
+                  {item}
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="reveal">
+        <h2 class="text-lg font-extrabold tracking-tight">{site.experience_title}</h2>
+        <p class="mt-1 text-sm text-muted">A short view. The detail is below.</p>
+        <ol class="mt-4 grid gap-4">
+          {
+            roles.map((role) => (
+              <li class="grid grid-cols-[auto_1fr] gap-3">
+                <span class="timeline-dot mt-1.5" aria-hidden="true"></span>
+                <div>
+                  <a class="font-semibold tracking-tight hover:underline" href="#experience">
+                    {role.role}
+                  </a>
+                  <p class="text-sm text-muted">
+                    {role.company}
+                    {role.location ? ` · ${role.location}` : ''}
+                  </p>
+                  <p class="text-xs text-faint">{formatRange(role.start, role.end, role.current)}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <div class="cta-card reveal">
+        <h2 class="text-2xl font-extrabold tracking-tight">{site.cta_title}</h2>
+        {site.cta_body && <p class="mt-3 text-sm text-muted">{site.cta_body}</p>}
+        <a class="btn btn-primary mt-6" href={mailto()}>{site.secondary_cta}</a>
+      </div>
+    </div>
+  </div>
+</section>

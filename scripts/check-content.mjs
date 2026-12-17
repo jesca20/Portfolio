@@ -43,8 +43,10 @@ function readYaml(file) {
 const site = readYaml('src/data/site.yml');
 if (site.email !== 'jess.tiwari2@gmail.com') fail('site email is not jess.tiwari2@gmail.com');
 if (!String(site.availability).includes('Chancenkarte')) fail('availability line is missing');
-if (!String(site.headline_line1) || !String(site.headline_line2)) fail('headline is incomplete');
-if (!String(site.intro).includes('Jessica Tiwari')) fail('intro does not name Jessica Tiwari');
+if (!Array.isArray(site.phrases) || site.phrases.length < 2) fail('rotating role phrases are missing');
+if (!String(site.status_label)) fail('status pill is missing');
+if (!String(site.name).includes('Jessica Tiwari')) fail('name is missing');
+if (!String(site.greeting)) fail('greeting is missing');
 
 const experience = readYaml('src/data/experience.yml').items;
 if (experience.length < 5) fail('expected at least 5 roles');

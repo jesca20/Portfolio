@@ -37,11 +37,19 @@ collections:
           - { label: Name, name: name, widget: string }
           - { label: Wordmark, name: wordmark, widget: string, hint: "Top-left logo. Example: JESSICA.TIWARI" }
           - { label: Job title, name: job_title, widget: string, hint: "Used in search results. Example: Chief Technology Officer" }
-          - { label: Role pill, name: role, widget: string, hint: "The small line under the logo area. The >_ prefix is added for you." }
-          - { label: Headline, first line, name: headline_line1, widget: string }
-          - { label: Headline, second line, name: headline_line2, widget: string, hint: "Shown in grey." }
-          - { label: Intro, name: intro, widget: text, hint: "To bold your name, write **Jessica Tiwari**." }
-          - { label: Availability, name: availability, widget: text }
+          - { label: Monogram, name: monogram, widget: string, hint: "The letters at the top left. Example: JT" }
+          - { label: Status pill, name: status_label, widget: string, hint: "Short line with the green dot. Example: Available for opportunities" }
+          - { label: Greeting, name: greeting, widget: string, hint: "Example: Hi, I'm" }
+          - label: Rotating roles
+            name: phrases
+            widget: list
+            hint: "The line under your name types through these, one at a time."
+          - { label: Value statement, name: intro, widget: text }
+          - { label: Availability, name: availability, widget: text, hint: "The longer line under the value statement, including the Chancenkarte note if you want it public." }
+          - { label: Header button, name: connect_label, widget: string, hint: "The dark pill at the top right. It scrolls to Contact." }
+          - { label: View all label, name: view_all, widget: string }
+          - { label: Side card title, name: cta_title, widget: string }
+          - { label: Side card text, name: cta_body, widget: text }
           - { label: Location, name: location, widget: string }
           - { label: Short location, name: location_short, widget: string, hint: "Shown in the footer." }
           - { label: About heading, name: about_title, widget: string }
@@ -185,9 +193,15 @@ collections:
         options:
           - { label: None, value: none }
           - { label: CRM product overview (sample data), value: crm }
+          - { label: Membership portals (sample data), value: membership }
         default: none
         required: false
-        hint: "The CRM overview is a made-up picture of the product. Choose None and add screenshots below to replace it."
+        hint: "Sample-data animation on the homepage card and, for the CRM, the product picture on the case study. Choose None to rely on your own images."
+      - label: Hover preview
+        name: preview
+        widget: file
+        required: false
+        hint: "Optional short MP4, WebM, or GIF. It plays when someone hovers the card. Leave empty to use the built-in sample animation."
       - label: Gallery
         name: gallery
         label_singular: Image
@@ -236,6 +250,7 @@ collections:
               - { label: Stack, name: stack, widget: list, required: false }
               - { label: Code URL, name: code_url, widget: string, required: false, hint: "Leave empty to hide the Code button." }
               - { label: Live URL, name: live_url, widget: string, required: false, hint: "Leave empty to hide the Live button. Do not link a demo that is asleep." }
+              - { label: Hover preview, name: preview, widget: file, required: false, hint: "Optional MP4, WebM, or GIF. Plays on hover." }
 
   - name: skills
     label: Skills

@@ -27,7 +27,8 @@ modules:
     body: The chapter's members, its events and attendance, and the engagement work that keeps people.
   - title: Admin portal
     body: Members and companies, applications, events, billing, and who is allowed into the platform.
-illustration: none
+illustration: membership
+preview: ""
 gallery: []
 ai_engineering: |
   The codebase was already there, so the work started by reading it. AI tools helped trace a flow and draft a change. Each change was checked against the role it was for, then against the API and the database, before it was treated as done.

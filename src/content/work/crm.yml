@@ -39,6 +39,7 @@ modules:
   - title: Roles and admin
     body: Access by role, and a place to configure the system without a developer in the loop.
 illustration: crm
+preview: ""
 gallery: []
 ai_engineering: |
   AI tools sat inside the build, not in charge of it. A change started from the requirement and the part of the system it touched. Generated code was read against that workflow, tried by hand, and followed through the API, the database or the logs when something misbehaved. A generic suggestion was sent back.
