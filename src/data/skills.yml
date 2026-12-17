@@ -54,5 +54,4 @@ items:
       - Airflow
       - dbt
       - Python
-      - Great Expectations
-      - Postgres
+      - ETL
