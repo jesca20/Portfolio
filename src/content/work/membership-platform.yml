@@ -24,7 +24,7 @@ approach: |-
   I started by understanding the existing frontend, its API relationships, database structure, and role-based access patterns. From there, I worked across the existing application to extend functionality where each role needed it.
 
   The work involved connecting role-specific APIs, implementing new endpoints, modifying existing business logic, working with database schemas and relationships, and addressing authentication and authorization behaviour.
-architecture_image: /uploads/mermaid-diagram.png
+architecture_image: ''
 architecture_alt: ''
 architecture_caption: ''
 architecture_body: ''
