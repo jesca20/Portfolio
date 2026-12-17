@@ -1,0 +1,56 @@
+---
+const lanes = [
+  {
+    system: 'Lead lifecycle automation',
+    result: 'Lead records, ownership, renewals and notifications',
+  },
+  {
+    system: 'Activity-driven automation',
+    result: 'Activity tracking, reporting and follow-up tasks',
+  },
+  {
+    system: 'Scheduled reminders and follow-ups',
+    result: 'Due-date reminders, overdue alerts and weekly summaries',
+  },
+  {
+    system: 'Email and communication workflows',
+    result: 'Email logging, sending and communication history',
+  },
+  {
+    system: 'AI-assisted call intelligence',
+    result: 'Call summaries and key takeaways',
+  },
+];
+---
+
+<div
+  class="crm-flow-scroll"
+  role="img"
+  aria-label="CRM architecture. User actions and scheduled events enter the application and automation layer. That layer runs five paths: lead lifecycle automation writes lead records, ownership, renewals and notifications; activity-driven automation writes activity tracking, reporting and follow-up tasks; scheduled reminders write due-date reminders, overdue alerts and weekly summaries; email workflows write logging, sending and communication history; AI-assisted call intelligence writes call summaries and key takeaways. All five paths meet in connected CRM data and team workflows."
+>
+  <div class="crm-flow">
+    <div class="crm-flow-head">
+      <p class="crm-node">CRM user actions and scheduled events</p>
+      <span class="crm-stem" aria-hidden="true"></span>
+      <p class="crm-node">CRM application and automation layer</p>
+      <span class="crm-stem" aria-hidden="true"></span>
+    </div>
+    <ol class="crm-lanes">
+      {
+        lanes.map((lane) => (
+          <li class="crm-lane">
+            <span class="crm-stem" aria-hidden="true"></span>
+            <p class="crm-node">{lane.system}</p>
+            <span class="crm-stem" aria-hidden="true"></span>
+            <p class="crm-node">{lane.result}</p>
+            <span class="crm-stem crm-stem-plain" aria-hidden="true"></span>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="crm-flow-foot">
+      <span class="crm-stem" aria-hidden="true"></span>
+      <p class="crm-node">Connected CRM data and team workflows</p>
+    </div>
+  </div>
+</div>

@@ -1,41 +1,13 @@
 ---
+import CrmFlow from './CrmFlow.astro';
+
 interface Props {
   kind: 'crm' | 'membership' | 'none';
 }
 const { kind } = Astro.props;
 ---
 
-{
-  kind === 'crm' && (
-    <div class="card mt-6 p-5 sm:p-8" role="img" aria-label="Architecture of the internal CRM. Users reach one web application on Vercel. The interface and the APIs sit in the middle. Sign-in and roles, email, Slack, AI, and Google sit beside that path. Postgres on Supabase is the record.">
-      <div class="mx-auto grid max-w-2xl gap-3">
-        <p class="mx-auto rounded-full border border-line px-4 py-2 text-sm font-semibold">CRM users</p>
-        <div class="rounded-2xl border border-line p-4">
-          <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-faint">Application</p>
-          <ul class="mt-3 grid gap-2 text-sm">
-            <li class="rounded-xl bg-soft px-3 py-2"><span class="font-medium">Web application</span> <span class="text-muted">· Vercel</span></li>
-            <li class="rounded-xl bg-soft px-3 py-2 font-medium">Interface and workflows</li>
-            <li class="rounded-xl bg-soft px-3 py-2 font-medium">APIs and business rules</li>
-          </ul>
-        </div>
-        <ul class="grid gap-3 sm:grid-cols-3">
-          <li class="rounded-xl border border-line p-3 text-sm">
-            <p class="font-medium">Sign-in and roles</p>
-            <p class="mt-1 text-muted">Supabase Auth</p>
-          </li>
-          <li class="rounded-xl border border-line p-3 text-sm">
-            <p class="font-medium">Email, Slack, AI, Google</p>
-            <p class="mt-1 text-muted">Connected at the edge</p>
-          </li>
-          <li class="rounded-xl border border-line p-3 text-sm">
-            <p class="font-medium">Postgres</p>
-            <p class="mt-1 text-muted">Supabase</p>
-          </li>
-        </ul>
-      </div>
-    </div>
-  )
-}
+{kind === 'crm' && <CrmFlow />}
 {
   kind === 'membership' && (
     <div class="flow card mt-6 p-4 sm:p-6" data-draw>
