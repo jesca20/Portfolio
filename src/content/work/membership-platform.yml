@@ -1,42 +1,44 @@
-title: Membership Platform
-headline: Three roles, one platform underneath.
-summary: Member, Chapter Leader and Admin portals on a single membership platform. Role-specific APIs, shared services, one database.
-lede: Three front doors were already designed. They still had to behave like one product.
-context: CTO work · The Developer Collective
+published: show
+title: A Multi-Role Membership Platform
+headline: Extending an existing platform across three interconnected user experiences.
+summary: Role-specific APIs, shared services, one database.
+lede: ''
+context: ''
 role: Full-stack work on an existing product
 stack:
   - Supabase
   - PostgreSQL
   - Role-based APIs
   - Auth
-problem: |
-  Members, chapter leaders and admins each needed their own screens. They were not three products. They already shared an interface, a backend and a database. The gap was the behavior behind the screens.
-approach: |
-  Each portal was wired to an API that speaks its role. Those APIs sit on shared services and one database. New behavior was added only where a role needed it. When something broke, it was followed from the screen to the API, the data and the logs, rather than patched on the component that happened to show the error.
-architecture_image: /images/work/membership-architecture.png
-architecture_alt: Architecture of the membership platform. Platform users pass through authentication and role access, then into an Admin portal, a Chapter Leader portal or a Member portal. Each portal calls its own API. Those APIs share backend services and one database.
-architecture_caption: Three experiences, three APIs, one database.
-architecture_body: |
-  One sign-in and role layer stands in front of three experiences. Each experience has its own API. The APIs call shared services, and the services share a database. A member, a chapter leader and an admin never need their own copy of the data.
+problem: |-
+  A membership organisation has more to manage than member profiles. Applications, onboarding, subscriptions, events, attendance,  operations, commissions, and community engagement all depend on information being accurate and accessible to the right people.
+
+  But these responsibilities don't belong to the same users.
+
+  The challenge was bringing these different responsibilities into one platform without giving everyone the same interface, functionality, or access to information.
+approach: |-
+  Each portal was wired to an API that speaks its role. Those APIs sit on shared services and one database. 
+
+  My approach: extend the system, not build around it.Rather than treating the Member, Chapter Leader, and Admin experiences as separate applications, I approached them as three interfaces to one connected membership platform.
+
+  I started by understanding the existing frontend, its API relationships, database structure, and role-based access patterns. From there, I worked across the existing application to extend functionality where each role needed it.
+
+  The work involved connecting role-specific APIs, implementing new endpoints, modifying existing business logic, working with database schemas and relationships, and addressing authentication and authorization behaviour.
+architecture_image: ''
+architecture_alt: ''
+architecture_caption: ''
+architecture_body: ''
 architecture_width: 1104
 architecture_height: 1221
-modules:
-  - title: Member portal
-    body: Profiles and a directory, events, membership and billing, plus the deals, perks and referrals a member actually uses.
-  - title: Chapter leader portal
-    body: The chapter's members, its events and attendance, and the engagement work that keeps people.
-  - title: Admin portal
-    body: Members and companies, applications, events, billing, and who is allowed into the platform.
+modules: []
 illustration: membership
-preview: ""
+preview: ''
 gallery: []
-ai_engineering: |
-  The codebase was already there, so the work started by reading it. AI tools helped trace a flow and draft a change. Each change was checked against the role it was for, then against the API and the database, before it was treated as done.
+ai_engineering: |-
+  The engineering challenge was making these different experiences work together while preserving the shared data and access rules behind them. AI tools helped trace a flow and draft a change. Each change was checked against the role it was for, then against the API and the database, before it was treated as done.
 
-  Generated code stayed a draft. The call about what belonged in the product stayed human.
-outcome_line: Three portals, one set of records, one place to fix a bug.
-outcome: |
-  Role-specific work runs on shared services. A production problem is followed across the stack until the cause is the thing that gets fixed.
+  Technical decisions, reviews, and validation remained human-led.
+outcome_line: ''
+outcome: ''
 confidentiality: Company identity, private member information and internal operations are left off this page on purpose.
 order: 2
-published: show
