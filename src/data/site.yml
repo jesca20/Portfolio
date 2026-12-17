@@ -21,9 +21,19 @@ location: ''
 location_short: ''
 about_title: About
 about_body: |-
-  Chief Technology Officer at The Developer Collective, working remotely from Nepal for a US company. The work is taking a platform from an unclear requirement to something a team can run: the data model, who can see what, and a release that does not drift.
+  ## A little about how I think and work
 
-  Day to day that is Postgres, product engineering, and an AI workflow that reviews and patches the codebase with a person still making the calls. I am an AWS Certified Solutions Architect, and I still build data pipelines when that is the right tool.
+  I've always been curious about how things work. Not just how to use something, but what happens behind the scenes, why it works that way, and whether there's a better way to build it.
+
+  That curiosity is still a big part of how I approach software engineering.
+
+  I enjoy taking something that isn't fully figured out yet, an idea, a business problem, or an existing system that needs improvement and working through it until it becomes something people can actually use. That means understanding the requirements, thinking through the data and system design, building features, connecting APIs, investigating bugs, and making sure things work beyond just the happy path.
+
+  I also work extensively with AI in my development process. I use it to explore unfamiliar codebases, reason through problems, implement and refine solutions, and investigate issues. But I don't hand over the thinking. I guide the process, challenge the output, review the implementation, test what gets built, and make the engineering decisions.
+
+  My interests span product engineering, backend development, databases, AI-assisted development, and data engineering. I'm particularly interested in the questions that sit between technology and the real world: how information should be structured, how systems should behave, and whether the data and decisions coming out of them can actually be trusted.
+
+  I'm still learning, still experimenting, and still finding new questions worth figuring out. That's actually what I enjoy most about this field.
 work_title: Featured work
 work_intro: Overview of what exactly I do
 work_note: More platforms are in progress. Stay Tuned.
