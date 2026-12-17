@@ -58,7 +58,7 @@ const about = renderMarkdown(site.about_body);
 
     {
       skills.length > 0 && (
-        <div class="mt-16">
+        <div id="skills" class="mt-16 scroll-mt-20">
           <h3 class="section-title text-[clamp(1.7rem,3vw,2.4rem)]">{site.skills_title}</h3>
           <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {skills.map((group) => (

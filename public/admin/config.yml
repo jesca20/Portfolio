@@ -48,8 +48,6 @@ collections:
           - { label: Availability, name: availability, widget: text, hint: "The longer line under the value statement, including the Chancenkarte note if you want it public." }
           - { label: Header button, name: connect_label, widget: string, hint: "The dark pill at the top right. It scrolls to Contact." }
           - { label: View all label, name: view_all, widget: string }
-          - { label: Side card title, name: cta_title, widget: string }
-          - { label: Side card text, name: cta_body, widget: text, required: false, hint: "Optional. Leave blank to hide the paragraph on the side card." }
           - { label: Location, name: location, widget: string, required: false, hint: "Optional. Leave blank to hide it in About." }
           - { label: Short location, name: location_short, widget: string, required: false, hint: "Shown in the footer. Leave blank to hide it." }
           - { label: About heading, name: about_title, widget: string }
@@ -59,8 +57,8 @@ collections:
           - { label: Work footnote, name: work_note, widget: text, hint: "Room for platforms that are still in progress." }
           - { label: Projects heading, name: projects_title, widget: string }
           - { label: Projects introduction, name: projects_intro, widget: text }
-          - { label: Experience heading, name: experience_title, widget: string }
-          - { label: Experience introduction, name: experience_intro, widget: text }
+          - { label: Milestone heading, name: experience_title, widget: string, hint: "Example: How it all started" }
+          - { label: Milestone introduction, name: experience_intro, widget: text, hint: "One line under the heading, from the first role to now." }
           - { label: Skills heading, name: skills_title, widget: string }
           - { label: Education heading, name: education_title, widget: string }
           - { label: Languages heading, name: languages_title, widget: string }
