@@ -1,0 +1,41 @@
+---
+const lanes = [
+  { portal: 'Admin portal', api: 'Admin API' },
+  { portal: 'Chapter leader portal', api: 'Chapter leader API' },
+  { portal: 'Member portal', api: 'Member API' },
+];
+---
+
+<div
+  class="crm-flow-scroll"
+  role="img"
+  aria-label="Membership platform architecture. Platform users pass through authentication and role access. That opens three experiences: an admin portal, a chapter leader portal, and a member portal. Each portal calls its own API. The three APIs share backend services, and those services share one database."
+>
+  <div class="crm-flow member-flow">
+    <div class="crm-flow-head">
+      <p class="crm-node">Platform users</p>
+      <span class="crm-stem" aria-hidden="true"></span>
+      <p class="crm-node">Authentication and role access</p>
+      <span class="crm-stem" aria-hidden="true"></span>
+    </div>
+    <ol class="crm-lanes member-lanes">
+      {
+        lanes.map((lane) => (
+          <li class="crm-lane">
+            <span class="crm-stem" aria-hidden="true"></span>
+            <p class="crm-node">{lane.portal}</p>
+            <span class="crm-stem" aria-hidden="true"></span>
+            <p class="crm-node">{lane.api}</p>
+            <span class="crm-stem crm-stem-plain" aria-hidden="true"></span>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="crm-flow-foot">
+      <span class="crm-stem" aria-hidden="true"></span>
+      <p class="crm-node">Shared backend services</p>
+      <span class="crm-stem" aria-hidden="true"></span>
+      <p class="crm-node">Shared database</p>
+    </div>
+  </div>
+</div>

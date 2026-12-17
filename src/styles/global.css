@@ -887,6 +887,18 @@ html.dark .crm-flow { --crm-wire: #9aa3b2; }
   width: 100%;
 }
 
+.member-flow {
+  min-width: 42rem;
+}
+
+.member-lanes {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (min-width: 900px) {
+  .member-flow { min-width: 0; }
+}
+
 @media (min-width: 1100px) {
   .crm-flow { min-width: 0; }
 }

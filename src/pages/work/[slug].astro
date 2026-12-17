@@ -123,7 +123,7 @@ const jsonLd = {
         </div>
       )}
 
-      {(data.architecture_image || data.architecture_body) && (
+      {(data.architecture_image || data.architecture_body || data.illustration === 'crm' || data.illustration === 'membership') && (
         <section class="mt-14">
           <h2 class="text-sm font-mono uppercase tracking-[0.14em] text-faint">Architecture</h2>
           {data.architecture_body && (
