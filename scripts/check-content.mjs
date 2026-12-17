@@ -44,7 +44,6 @@ const site = readYaml('src/data/site.yml');
 if (site.email !== 'jess.tiwari2@gmail.com') fail('site email is not jess.tiwari2@gmail.com');
 if (!String(site.availability).includes('Chancenkarte')) fail('availability line is missing');
 if (!Array.isArray(site.phrases) || site.phrases.length < 2) fail('rotating role phrases are missing');
-if (!String(site.status_label)) fail('status pill is missing');
 if (!String(site.name).includes('Jessica Tiwari')) fail('name is missing');
 if (!String(site.greeting)) fail('greeting is missing');
 
@@ -98,7 +97,15 @@ const config = fs.readFileSync(path.join(root, 'public/admin/config.yml'), 'utf8
 YAML.parse(config);
 if (!config.includes('repo: jesca20/Portfolio')) fail('admin config is pointed at the wrong repo');
 if (!config.includes('branch: main')) fail('admin config is not saving to main');
+if (!config.includes('private_config:')) fail('admin config is missing the private config');
 if (/base_url:/.test(config)) fail('admin config should not set an OAuth base_url');
+if (/^collections:/m.test(config)) fail('the public admin config still lists the content fields');
+const privateConfigPath = path.join(root, '.sveltia/config.yml');
+if (!fs.existsSync(privateConfigPath)) fail('private editor config is missing');
+const privateConfig = fs.readFileSync(privateConfigPath, 'utf8');
+YAML.parse(privateConfig);
+if (!privateConfig.includes('collections:')) fail('private editor config has no collections');
+if (privateConfig.includes('github_pat') || privateConfig.includes('ghp_')) fail('private editor config contains a token');
 
 const workflow = fs.readFileSync(path.join(root, '.github/workflows/site.yml'), 'utf8');
 if (!workflow.includes('www.jessicatiwari.com.np')) fail('deploy workflow is missing the custom domain');

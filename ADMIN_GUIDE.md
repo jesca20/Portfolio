@@ -1,8 +1,10 @@
 # How to edit your site
 
-The site is [https://www.jessicatiwari.com.np](https://www.jessicatiwari.com.np). The editor is [https://www.jessicatiwari.com.np/admin/](https://www.jessicatiwari.com.np/admin/). There is also a small Editor link in the footer.
+The site is [https://www.jessicatiwari.com.np](https://www.jessicatiwari.com.np). The editor is [https://www.jessicatiwari.com.np/admin/](https://www.jessicatiwari.com.np/admin/). It is not linked from the public pages.
 
 You do not need to write code. When you save, the change is published on its own.
+
+The public site does not include the editor's field list. That list loads only after you sign in with a GitHub token that can write to this repository. Someone without that token can open the address and see a sign-in screen. They cannot read the editing form from the website, and they cannot publish a change. The portfolio pages themselves stay public. That is the point of the site.
 
 ## One-time setup
 
