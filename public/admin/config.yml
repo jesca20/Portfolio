@@ -201,7 +201,13 @@ collections:
         name: preview
         widget: file
         required: false
-        hint: "Optional short MP4, WebM, or GIF. It plays when someone hovers the card. Leave empty to use the built-in sample animation."
+        accept: "video/mp4,video/webm,image/gif,.mp4,.webm,.gif"
+        choose_url: true
+        media_libraries:
+          default:
+            config:
+              max_file_size: 1048576
+        hint: "Short MP4, WebM, or GIF, under 1 MB. A larger file makes GitHub drop the save, and the editor says Failed to fetch — the text in that save is not stored either. For a longer clip, paste a direct link to the file (it must end in .mp4, .webm, or .gif) and save. Do not retrieve that link into the library. Leave empty to use the built-in sample animation."
       - label: Gallery
         name: gallery
         label_singular: Image
@@ -250,7 +256,17 @@ collections:
               - { label: Stack, name: stack, widget: list, required: false }
               - { label: Code URL, name: code_url, widget: string, required: false, hint: "Leave empty to hide the Code button." }
               - { label: Live URL, name: live_url, widget: string, required: false, hint: "Leave empty to hide the Live button. Do not link a demo that is asleep." }
-              - { label: Hover preview, name: preview, widget: file, required: false, hint: "Optional MP4, WebM, or GIF. Plays on hover." }
+              - label: Hover preview
+                name: preview
+                widget: file
+                required: false
+                accept: "video/mp4,video/webm,image/gif,.mp4,.webm,.gif"
+                choose_url: true
+                media_libraries:
+                  default:
+                    config:
+                      max_file_size: 1048576
+                hint: "Short MP4, WebM, or GIF, under 1 MB. A larger file makes the save fail with Failed to fetch. For a longer clip, paste a direct link ending in .mp4, .webm, or .gif and save without retrieving the file."
 
   - name: skills
     label: Skills

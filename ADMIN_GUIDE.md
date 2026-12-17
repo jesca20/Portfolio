@@ -57,6 +57,8 @@ A few extra fields sit on **Profile**:
 
 On a platform or a project, **Hover preview** is an optional short video or GIF. It plays when someone hovers the card. Leave it empty and the CRM or membership card uses the built-in sample animation. Set **Built-in illustration** to None when you would rather show only your own images.
 
+A file in that field has to be an MP4, WebM, or GIF under 1 MB. GitHub receives the video as part of the save, and it closes a larger upload. The editor then says “Failed to fetch,” and none of the text in that save is stored. Remove the file and save again to keep the writing. For a longer clip, paste a direct link to the file — the address must end in `.mp4`, `.webm`, or `.gif` — and save without using Retrieve. A YouTube or Drive page will not play on the card.
+
 ## Change the homepage text
 
 Open **Profile**.
