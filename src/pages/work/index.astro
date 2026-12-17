@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import HomePage from '../../components/HomePage.astro';
+import { personJsonLd, site } from '../../lib/content';
+---
+
+<Base title={site.seo_title} description={site.seo_description} jsonLd={personJsonLd()}>
+  <HomePage />
+</Base>
