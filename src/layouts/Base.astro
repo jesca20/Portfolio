@@ -213,23 +213,132 @@ const json = jsonLd
               window.setTimeout(step, 900);
             }
           }
-          mark();
+          placeFromUrl();
         }
 
-        function mark() {
-          var ids = ['home', 'work', 'skills', 'about', 'experience', 'projects', 'contact'];
+        var sections = {
+          home: '/',
+          work: '/work/',
+          skills: '/skills/',
+          about: '/about/',
+          projects: '/projects/',
+          experience: '/experience/',
+          certifications: '/certifications/',
+          contact: '/contact/'
+        };
+        var sectionOrder = ['home', 'work', 'skills', 'about', 'projects', 'experience', 'certifications', 'contact'];
+        var intent = null;
+        var urlSection = 'home';
+        var userMoved = false;
+
+        function sectionFromPath(pathname) {
+          var path = String(pathname || '/').replace(/\/+$/, '') || '/';
+          if (path === '/') return 'home';
+          var id = path.slice(1);
+          return Object.prototype.hasOwnProperty.call(sections, id) ? id : '';
+        }
+
+        function revealed() {
           var current = 'home';
-          ids.forEach(function (id) {
+          sectionOrder.forEach(function (id) {
             var el = document.getElementById(id);
-            if (el && el.getBoundingClientRect().top < 160) current = id;
+            if (el && el.getBoundingClientRect().top < 120) current = id;
           });
+          return current;
+        }
+
+        function writePath(id, mode) {
+          var path = sections[id];
+          if (!path || (sectionFromPath(location.pathname) === id && !location.hash)) {
+            urlSection = id;
+            return;
+          }
+          var state = history.state && typeof history.state === 'object' ? Object.assign({}, history.state) : { index: 0, scrollX: 0, scrollY: 0 };
+          if (typeof state.index !== 'number') state.index = 0;
+          state.section = id;
+          if (mode === 'push') history.pushState(state, '', path);
+          else history.replaceState(state, '', path);
+          urlSection = id;
+        }
+
+        function scrollToSection(id, behavior) {
+          var el = document.getElementById(id);
+          if (!el) return;
+          var top = el.getBoundingClientRect().top + window.scrollY - 80;
+          window.scrollTo({ top: Math.max(0, top), behavior: behavior === 'instant' ? 'auto' : behavior });
+        }
+
+        function mark(current) {
+          var active = current || revealed();
           document.querySelectorAll('[data-nav]').forEach(function (link) {
-            var on = link.getAttribute('data-nav') === '#' + current;
+            var on = link.getAttribute('data-nav') === active;
             link.classList.toggle('is-active', on);
             if (on) link.setAttribute('aria-current', 'true');
             else link.removeAttribute('aria-current');
           });
         }
+
+        function placeFromUrl() {
+          if (!document.getElementById('home')) {
+            mark();
+            return;
+          }
+          var hashId = location.hash ? decodeURIComponent(location.hash.slice(1)) : '';
+          var id = sections[hashId] ? hashId : sectionFromPath(location.pathname);
+          if (hashId && sections[hashId]) writePath(hashId, 'replace');
+          if (id && id !== 'home') {
+            intent = id;
+            scrollToSection(id, 'instant');
+          }
+          urlSection = id || 'home';
+          mark(urlSection);
+          window.requestAnimationFrame(function () {
+            window.requestAnimationFrame(function () {
+              if (intent === id) intent = null;
+            });
+          });
+        }
+
+        document.addEventListener('click', function (event) {
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          var node = event.target;
+          var link = node && node.closest ? node.closest('a[href]') : null;
+          if (!link) return;
+          var url;
+          try { url = new URL(link.href, location.href); } catch (error) { return; }
+          if (url.origin !== location.origin) return;
+          var id = sectionFromPath(url.pathname);
+          if (!id && url.hash) {
+            var hashed = decodeURIComponent(url.hash.slice(1));
+            if (sections[hashed]) id = hashed;
+          }
+          if (!id || !document.getElementById(id)) return;
+          event.preventDefault();
+          event.stopPropagation();
+          intent = id;
+          writePath(id, 'push');
+          scrollToSection(id, reduce ? 'instant' : 'smooth');
+          mark(id);
+        }, true);
+
+        window.addEventListener('popstate', function (event) {
+          var id = sectionFromPath(location.pathname);
+          if (!id || !document.getElementById(id)) return;
+          event.stopImmediatePropagation();
+          intent = id;
+          urlSection = id;
+          scrollToSection(id, 'instant');
+          mark(id);
+        });
+
+        window.addEventListener('wheel', function () { userMoved = true; intent = null; }, { passive: true });
+        window.addEventListener('touchmove', function () { userMoved = true; intent = null; }, { passive: true });
+        window.addEventListener('keydown', function (event) {
+          if (event.key === 'ArrowDown' || event.key === 'ArrowUp' || event.key === 'PageDown' || event.key === 'PageUp' || event.key === 'Home' || event.key === 'End' || event.key === ' ') {
+            userMoved = true;
+            intent = null;
+          }
+        });
 
         if (cursor && fine && !reduce) {
           window.addEventListener('pointermove', function (event) {
@@ -241,7 +350,15 @@ const json = jsonLd
             var max = document.documentElement.scrollHeight - window.innerHeight;
             progress.style.transform = 'scaleX(' + (max > 0 ? window.scrollY / max : 0) + ')';
           }
-          mark();
+          if (!document.getElementById('home')) return;
+          var current = revealed();
+          mark(current);
+          if (intent) {
+            if (current === intent) intent = null;
+            return;
+          }
+          if (!userMoved) return;
+          if (current !== urlSection) writePath(current, 'push');
         }, { passive: true });
         document.addEventListener('astro:page-load', boot);
         boot();
