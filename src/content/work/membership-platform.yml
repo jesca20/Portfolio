@@ -21,13 +21,11 @@ approach: |-
 
   My approach: extend the system, not build around it.Rather than treating the Member, Chapter Leader, and Admin experiences as separate applications, I approached them as three interfaces to one connected membership platform.
 
-  I started by understanding the existing frontend, its API relationships, database structure, and role-based access patterns. From there, I worked across the existing application to extend functionality where each role needed it.
-
-  The work involved connecting role-specific APIs, implementing new endpoints, modifying existing business logic, working with database schemas and relationships, and addressing authentication and authorization behaviour.
+  The work involved understanding the existing frontend, role-based access patterns, connecting role-specific APIs, implementing new endpoints, modifying existing business logic, working with database schemas and relationships, and addressing authentication and authorization behavior.
 architecture_image: ''
 architecture_alt: ''
 architecture_caption: ''
-architecture_body: Two chains feed every screen. Membership runs from a public application, through the member record and the invoice-paid step, into Stripe, and then into every count. Engagement runs from an event, through recorded attendance, into each member history and the retention screens.
+architecture_body: ''
 architecture_width: 1104
 architecture_height: 1221
 modules: []
