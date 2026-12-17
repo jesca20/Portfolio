@@ -705,57 +705,80 @@ details:not([open]) .icon-close {
 
 html.dark .arrow-btn { background: var(--soft); }
 
-.band {
+.milestones {
   display: grid;
-  gap: 1.25rem;
+  gap: 1.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-@media (min-width: 1024px) {
-  .band { grid-template-columns: 1.1fr 1.1fr 0.9fr; align-items: start; }
-}
-
-.stack-grid {
+.milestone {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.6rem;
+  grid-template-columns: auto 1fr;
+  gap: 0.85rem;
+  align-items: start;
 }
 
-.stack-tile {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  border-radius: 1rem;
-  border: 1px solid var(--line);
-  background: #fff;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  transition: transform 0.25s ease, border-color 0.25s ease;
+.milestone:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 1rem;
+  bottom: -1.35rem;
+  left: 0.4rem;
+  width: 1px;
+  background: var(--line);
 }
 
-html.dark .stack-tile { background: var(--soft); }
-
-.stack-tile:hover {
-  transform: translateY(-3px);
-  border-color: var(--accent);
-}
-
-.timeline-dot {
-  width: 0.55rem;
-  height: 0.55rem;
+.milestone-mark {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 0.85rem;
+  height: 0.85rem;
+  margin-top: 0.15rem;
+  border: 2px solid var(--ink);
   border-radius: 999px;
-  background: var(--accent);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+  background: var(--canvas);
 }
 
-.cta-card {
-  border-radius: 1.5rem;
-  padding: 1.5rem;
-  background:
-    radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 55%),
-    var(--card);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow);
+.milestone.is-now .milestone-mark {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+@media (min-width: 900px) {
+  .milestones {
+    position: relative;
+    display: flex;
+    gap: 0;
+  }
+
+  .milestones::before {
+    content: "";
+    position: absolute;
+    top: 0.4rem;
+    left: 0.4rem;
+    right: 8%;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .milestone {
+    display: block;
+    flex: 1 1 0;
+    padding-right: 1rem;
+  }
+
+  .milestone:not(:last-child)::before {
+    display: none;
+  }
+
+  .milestone-mark {
+    margin-bottom: 0.9rem;
+  }
 }
 
 .flow .wire {

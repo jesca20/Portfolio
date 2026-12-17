@@ -1,32 +1,55 @@
 ---
 import { experience, formatRange, site } from '../lib/content';
+
+const milestones = [...experience].reverse();
+const now = milestones.find((item) => item.current) ?? milestones[milestones.length - 1];
 ---
 
 <section id="experience" class="scroll-mt-20 border-t border-line py-20 sm:py-28">
   <div class="wrap">
     <h2 class="section-title">{site.experience_title}</h2>
     {site.experience_intro && <p class="mt-4 max-w-2xl text-muted">{site.experience_intro}</p>}
-    <ol class="mt-12 border-l border-line">
-      {
-        experience.map((role) => (
-          <li class="relative pb-12 pl-6 last:pb-0 sm:pl-8">
-            <span class="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-ink" aria-hidden="true"></span>
-            <p class="font-mono text-xs tracking-wide text-faint">{formatRange(role.start, role.end, role.current)}</p>
-            <h3 class="mt-2 text-xl font-bold tracking-tight sm:text-2xl">{role.role}</h3>
-            <p class="text-muted">
-              {role.company}
-              {role.location ? ` · ${role.location}` : ''}
-            </p>
-            {role.highlights.length > 0 && (
-              <ul class="points mt-4 grid max-w-3xl gap-3">
-                {role.highlights.map((item) => (
-                  <li class="text-sm leading-relaxed text-muted sm:text-base">{item}</li>
-                ))}
-              </ul>
-            )}
-          </li>
-        ))
-      }
-    </ol>
+    {
+      milestones.length > 0 && (
+        <ol class="milestones mt-12">
+          {milestones.map((role) => (
+            <li class:list={['milestone', { 'is-now': role === now }]}>
+              <span class="milestone-mark" aria-hidden="true"></span>
+              <div>
+                <p class="font-mono text-xs tracking-wide text-faint">
+                  {role === now ? 'Now' : role.start.slice(0, 4)}
+                </p>
+                <p class="mt-1 font-semibold tracking-tight">{role.role}</p>
+                <p class="text-sm text-muted">
+                  {role.company}
+                  {role.location ? ` · ${role.location}` : ''}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      )
+    }
+    {
+      now && (
+        <div class="card mt-10 p-6 sm:p-8">
+          <p class="font-mono text-xs uppercase tracking-[0.14em] text-faint">How it's going</p>
+          <h3 class="mt-3 text-2xl font-extrabold tracking-tight">{now.role}</h3>
+          <p class="mt-1 text-muted">
+            {now.company}
+            {now.location ? ` · ${now.location}` : ''}
+            {' · '}
+            {formatRange(now.start, now.end, now.current)}
+          </p>
+          {now.highlights.length > 0 && (
+            <ul class="points mt-5 grid max-w-3xl gap-3">
+              {now.highlights.map((item) => (
+                <li class="text-sm leading-relaxed text-muted sm:text-base">{item}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )
+    }
   </div>
 </section>
