@@ -106,28 +106,6 @@ const json = jsonLd
             label(dark);
           });
         }
-        document.querySelectorAll('[data-copy]').forEach(function (button) {
-          button.addEventListener('click', function () {
-            var value = button.getAttribute('data-copy') || '';
-            var status = button.querySelector('[data-copy-label]');
-            var original = status ? status.textContent : '';
-            function done(message) {
-              if (status) status.textContent = message;
-              window.setTimeout(function () {
-                if (status) status.textContent = original;
-              }, 2000);
-            }
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(value).then(function () {
-                done('Copied');
-              }).catch(function () {
-                done('Select the email');
-              });
-            } else {
-              done('Select the email');
-            }
-          });
-        });
         document.querySelectorAll('details a').forEach(function (link) {
           link.addEventListener('click', function () {
             var parent = link.closest('details');
