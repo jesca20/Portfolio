@@ -69,7 +69,11 @@ if (!fs.existsSync(path.join(dist, 'sitemap-index.xml')) && !fs.existsSync(path.
   fail('sitemap was not generated');
 }
 if (!read('admin/index.html').includes('@sveltia/cms@')) fail('editor script is missing');
-if (!read('admin/config.yml').includes('jesca20/Portfolio')) fail('editor config was not copied');
+const adminConfig = read('admin/config.yml');
+if (!adminConfig.includes('jesca20/Portfolio')) fail('editor config was not copied');
+if (!adminConfig.includes('private_config:')) fail('published editor config is not locked behind sign-in');
+if (/^collections:/m.test(adminConfig)) fail('published editor config includes the content fields');
+if (fs.existsSync(path.join(dist, '.sveltia'))) fail('private editor config was published');
 for (const file of ['og.png', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', '404.html']) {
   if (!fs.existsSync(path.join(dist, file))) fail(`missing ${file}`);
 }

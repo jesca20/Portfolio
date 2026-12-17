@@ -4,7 +4,7 @@ Personal site for [jessicatiwari.com.np](https://www.jessicatiwari.com.np). It i
 
 ## Edit the site
 
-Open `/admin` on the live site. The short version of how to sign in, add a project, a role or a platform, and upload images is in [ADMIN_GUIDE.md](ADMIN_GUIDE.md).
+The editor is at `/admin`. It is not linked from the public pages. Sign-in uses a GitHub token with write access, and the editing form is not published with the site. The steps are in [ADMIN_GUIDE.md](ADMIN_GUIDE.md).
 
 Saving there commits to `main`. GitHub Actions then builds the site and publishes it to the `gh-pages` branch, which is what GitHub Pages serves. The custom domain stays `www.jessicatiwari.com.np`.
 
