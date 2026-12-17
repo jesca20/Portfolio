@@ -31,7 +31,7 @@ collections:
           - { label: Wordmark, name: wordmark, widget: string, hint: "Top-left logo. Example: JESSICA.TIWARI" }
           - { label: Job title, name: job_title, widget: string, hint: "Used in search results. Example: Chief Technology Officer" }
           - { label: Monogram, name: monogram, widget: string, hint: "The letters at the top left. Example: JT" }
-          - { label: Status pill, name: status_label, widget: string, hint: "Short line with the green dot. Example: Available for opportunities" }
+          - { label: Status pill, name: status_label, widget: string, required: false, hint: "Optional. Short line with the green dot. Leave blank to hide it." }
           - { label: Greeting, name: greeting, widget: string, hint: "Example: Hi, I'm" }
           - label: Rotating roles
             name: phrases
@@ -42,9 +42,9 @@ collections:
           - { label: Header button, name: connect_label, widget: string, hint: "The dark pill at the top right. It scrolls to Contact." }
           - { label: View all label, name: view_all, widget: string }
           - { label: Side card title, name: cta_title, widget: string }
-          - { label: Side card text, name: cta_body, widget: text }
-          - { label: Location, name: location, widget: string }
-          - { label: Short location, name: location_short, widget: string, hint: "Shown in the footer." }
+          - { label: Side card text, name: cta_body, widget: text, required: false, hint: "Optional. Leave blank to hide the paragraph on the side card." }
+          - { label: Location, name: location, widget: string, required: false, hint: "Optional. Leave blank to hide it in About." }
+          - { label: Short location, name: location_short, widget: string, required: false, hint: "Optional. Shown in the footer. Leave blank to hide it." }
           - { label: About heading, name: about_title, widget: string }
           - { label: About, name: about_body, widget: markdown }
           - { label: Work heading, name: work_title, widget: string }

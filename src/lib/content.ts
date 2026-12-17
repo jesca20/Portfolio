@@ -162,7 +162,7 @@ export const site: SiteContent = {
   job_title: fallback(str(siteRaw.job_title), 'Chief Technology Officer'),
   role: fallback(str(siteRaw.role), 'CTO · AI Engineer · AWS Solutions Architect'),
   monogram: fallback(str(siteRaw.monogram), 'JT'),
-  status_label: fallback(str(siteRaw.status_label), 'Available for opportunities'),
+  status_label: str(siteRaw.status_label),
   greeting: fallback(str(siteRaw.greeting), "Hi, I'm"),
   headline_line1: fallback(str(siteRaw.headline_line1), 'Building the next'),
   headline_line2: fallback(str(siteRaw.headline_line2), 'product platform.'),
